@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { developers, contributors } from "$lib/data/developers";
+  import { developers, contributors, donors, formatDonation } from "$lib/data/developers";
   import { t } from "$lib/i18n";
   import IconGithub from "~icons/simple-icons/github";
 </script>
@@ -92,5 +92,49 @@
         </a>
       {/each}
     </div>
+
+    {#if donors.length > 0}
+      <div class="mt-8 pt-6 border-t border-cl-border">
+        <div class="mb-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wide text-cl-muted">
+            {$t('developers.donorsTitle')}
+          </h3>
+          <p class="text-[11px] text-cl-dim mt-1">
+            {$t('developers.donorsDescription')}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-x-3 gap-y-4">
+          {#each donors as donor}
+            <a
+              href="https://github.com/{donor.github}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex flex-col items-center gap-1 text-center"
+            >
+              <div
+                class="w-9 h-9 rounded-full overflow-hidden ring-1 ring-cl-border group-hover:ring-cl-border-hover transition-all"
+              >
+                <img
+                  src="https://github.com/{donor.github}.png"
+                  alt="{donor.name}"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <span
+                class="text-[10px] text-cl-dim group-hover:text-cl-text transition-colors truncate max-w-full"
+              >
+                {donor.name}
+              </span>
+              <span class="text-[10px] font-medium text-cl-text">
+                {formatDonation(donor.amount)}
+              </span>
+            </a>
+          {/each}
+        </div>
+      </div>
+    {/if}
   </div>
 </section>

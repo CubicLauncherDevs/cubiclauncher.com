@@ -240,7 +240,9 @@
     "role7": "Contributor",
     "role8": "Translator",
     "role9": "Administrator",
-    "contributorsTitle": "Contributors"
+    "contributorsTitle": "Contributors",
+    "donorsTitle": "Donors",
+    "donorsDescription": "People who supported the project financially."
   },
   "install": {
     "title": "Install",

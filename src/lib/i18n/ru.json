@@ -240,7 +240,9 @@
     "role7": "Участник",
     "role8": "Переводчик",
     "role9": "Администратор",
-    "contributorsTitle": "Участники"
+    "contributorsTitle": "Участники",
+    "donorsTitle": "Спонсоры",
+    "donorsDescription": "Люди, оказавшие проекту финансовую поддержку."
   },
   "install": {
     "title": "Установка",

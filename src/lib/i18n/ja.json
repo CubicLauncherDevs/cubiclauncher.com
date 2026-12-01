@@ -240,7 +240,9 @@
     "role7": "コントリビューター",
     "role8": "翻訳者",
     "role9": "管理者",
-    "contributorsTitle": "コントリビューター"
+    "contributorsTitle": "コントリビューター",
+    "donorsTitle": "支援者",
+    "donorsDescription": "プロジェクトを資金面で支援した方々。"
   },
   "install": {
     "title": "インストール",

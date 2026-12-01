@@ -7,6 +7,17 @@ export interface Developer {
   suspended?: boolean;
 }
 
+export interface Donor {
+  name: string;
+  github: string;
+  /** Total donated in USD. */
+  amount: number;
+}
+
+export function formatDonation(amount: number): string {
+  return `US$${amount.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+}
+
 export const developers: Developer[] = [
   {
     name: "santiagolxx",
@@ -122,5 +133,13 @@ export const contributors: Developer[] = [
     role: "Colaborador",
     roleKey: "developers.role17",
     github: "Mel-Roses"
+  }
+];
+
+export const donors: Donor[] = [
+  {
+    name: "dani-adbg",
+    github: "dani-adbg",
+    amount: 5,
   }
 ];
