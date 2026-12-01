@@ -91,7 +91,9 @@
     "description": "Ein kostenloser, quelloffener Minecraft-Launcher. Leicht, konfigurierbar und darauf ausgelegt, das Beste aus deiner Hardware herauszuholen, ohne sie übermäßig zu fordern.",
     "download": "Stable herunterladen",
     "exploreThemes": "Themes entdecken",
-    "sourceCode": "Quellcode"
+    "sourceCode": "Quellcode",
+    "coffeeInvite": "Wenn dir das Projekt gefällt, kannst du uns auf Ko-fi einen Kaffee spendieren.",
+    "buyCoffee": "Spendier uns einen Kaffee"
   },
   "home": {
     "screenshots": {

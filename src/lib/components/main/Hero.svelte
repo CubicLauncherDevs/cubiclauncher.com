@@ -5,6 +5,7 @@
   import IconDownload from "~icons/ph/download-simple";
   import IconPalette from "~icons/ph/palette";
   import IconGithub from "~icons/simple-icons/github";
+  import IconCoffee from "~icons/ph/coffee";
 </script>
 
 <section
@@ -32,8 +33,12 @@
       </h1>
     </div>
 
-    <p class="text-sm leading-[1.6] text-cl-muted mb-6 max-w-120">
+    <p class="text-sm leading-[1.6] text-cl-muted mb-2 max-w-120">
       {$t("hero.description")}
+    </p>
+
+    <p class="text-sm font-medium leading-[1.6] text-cl-text mb-6 max-w-120">
+      {$t("hero.coffeeInvite")}
     </p>
 
     <div class="flex flex-col sm:flex-row items-start gap-2.5 mb-4">
@@ -53,15 +58,26 @@
       </a>
     </div>
 
-    <a
-      href="https://github.com/CubicLauncherDevs/CubicLauncher"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex items-center gap-1.5 text-[11px] text-cl-dim hover:text-cl-text transition-colors"
-    >
-      <IconGithub class="w-3 h-3" />
-      {$t("hero.sourceCode")}
-    </a>
+    <div class="flex flex-wrap items-center gap-4">
+      <a
+        href="https://github.com/CubicLauncherDevs/CubicLauncher"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-[11px] text-cl-dim hover:text-cl-text transition-colors"
+      >
+        <IconGithub class="w-3 h-3" />
+        {$t("hero.sourceCode")}
+      </a>
+      <a
+        href="https://ko-fi.com/cubiclauncher"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-[11px] text-cl-dim hover:text-cl-text transition-colors"
+      >
+        <IconCoffee class="w-3 h-3" />
+        {$t("hero.buyCoffee")}
+      </a>
+    </div>
   </div>
 </section>
 

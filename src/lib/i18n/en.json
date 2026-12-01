@@ -91,7 +91,9 @@
     "description": "A free, open-source Minecraft launcher. Lightweight, configurable and designed to make the most of your hardware without pushing it too hard.",
     "download": "Download Stable",
     "exploreThemes": "Explore themes",
-    "sourceCode": "Source Code"
+    "sourceCode": "Source Code",
+    "coffeeInvite": "If you like the project, you can buy us a coffee on Ko-fi.",
+    "buyCoffee": "Buy us a coffee"
   },
   "home": {
     "screenshots": {

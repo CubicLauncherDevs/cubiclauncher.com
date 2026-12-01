@@ -91,7 +91,9 @@
     "description": "Un lanceur Minecraft gratuit et open source. Léger, configurable et pensé pour tirer le meilleur parti de votre matériel sans l'exiger trop.",
     "download": "Télécharger la version stable",
     "exploreThemes": "Explorer les thèmes",
-    "sourceCode": "Code source"
+    "sourceCode": "Code source",
+    "coffeeInvite": "Si le projet vous plaît, vous pouvez nous offrir un café sur Ko-fi.",
+    "buyCoffee": "Offrez-nous un café"
   },
   "home": {
     "screenshots": {

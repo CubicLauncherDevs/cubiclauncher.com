@@ -91,7 +91,9 @@
     "description": "無料のオープンソース Minecraft ランチャー。軽量でカスタマイズ可能、ハードウェアに過度な負担をかけずに最大限活用できるよう設計されています。",
     "download": "安定版をダウンロード",
     "exploreThemes": "テーマを見る",
-    "sourceCode": "ソースコード"
+    "sourceCode": "ソースコード",
+    "coffeeInvite": "気に入っていただけたら、Ko-fi でコーヒーをご馳走できます。",
+    "buyCoffee": "コーヒーをご馳走する"
   },
   "home": {
     "screenshots": {
