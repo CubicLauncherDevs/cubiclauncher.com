@@ -19,15 +19,15 @@
 
 <style>
   .hero-scrim {
-    background: color-mix(in srgb, var(--cl-base) 40%, transparent);
+    background: color-mix(in srgb, var(--cl-base) 25%, transparent);
   }
 
   :global(html.light) .hero-scrim {
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--cl-base) 82%, transparent) 0%,
-      color-mix(in srgb, var(--cl-base) 55%, transparent) 40%,
-      transparent 70%
+      color-mix(in srgb, var(--cl-base) 68%, transparent) 0%,
+      color-mix(in srgb, var(--cl-base) 42%, transparent) 40%,
+      transparent 60%
     );
   }
 
@@ -45,26 +45,26 @@
       to bottom,
       transparent 0%,
       transparent 60%,
-      color-mix(in srgb, var(--cl-base) 30%, transparent) 82%,
+      color-mix(in srgb, var(--cl-base) 20%, transparent) 82%,
       var(--cl-base) 100%
     );
   }
 
   :global(html.light) .hero-bg-image {
-    filter: blur(0.5px) brightness(1) saturate(1.02);
+    filter: blur(0) brightness(1.06) saturate(1.12) contrast(1.03);
   }
 
   :global(html.dark) .hero-bg-image {
-    filter: blur(1px) brightness(0.7) saturate(1.3);
+    filter: blur(0) brightness(0.9) saturate(1.2) contrast(1.05);
   }
 
   @media (max-width: 640px) {
     :global(html.light) .hero-scrim {
       background: linear-gradient(
         to bottom,
-        color-mix(in srgb, var(--cl-base) 78%, transparent) 0%,
-        color-mix(in srgb, var(--cl-base) 68%, transparent) 55%,
-        color-mix(in srgb, var(--cl-base) 35%, transparent) 100%
+        color-mix(in srgb, var(--cl-base) 65%, transparent) 0%,
+        color-mix(in srgb, var(--cl-base) 55%, transparent) 55%,
+        color-mix(in srgb, var(--cl-base) 30%, transparent) 100%
       );
     }
   }

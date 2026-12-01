@@ -58,12 +58,12 @@
       </a>
     </div>
 
-    <div class="flex flex-wrap items-center gap-4">
+    <div class="flex flex-wrap items-center gap-2">
       <a
         href="https://github.com/CubicLauncherDevs/CubicLauncher"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-[11px] text-cl-dim hover:text-cl-text transition-colors"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-cl-muted bg-cl-surface/70 border border-cl-border rounded hover:text-cl-text hover:border-cl-border-hover hover:bg-cl-elevated transition-colors"
       >
         <IconGithub class="w-3 h-3" />
         {$t("hero.sourceCode")}
@@ -72,7 +72,7 @@
         href="https://ko-fi.com/cubiclauncher"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-[11px] text-cl-dim hover:text-cl-text transition-colors"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-cl-muted bg-cl-surface/70 border border-cl-border rounded hover:text-cl-text hover:border-cl-border-hover hover:bg-cl-elevated transition-colors"
       >
         <IconCoffee class="w-3 h-3" />
         {$t("hero.buyCoffee")}
