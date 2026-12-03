@@ -2,7 +2,17 @@ import DOMPurify from "isomorphic-dompurify";
 
 type TableAlignment = "left" | "center" | "right" | null;
 
-export function renderMarkdown(md: string): string {
+export interface MarkdownOptions {
+  /** Base URL used to link bare commit SHAs, e.g. https://github.com/owner/repo/commit */
+  commitBaseUrl?: string;
+  /** Base URL used to link PR references such as "PR #65", e.g. https://github.com/owner/repo/pull */
+  pullRequestBaseUrl?: string;
+}
+
+const COMMIT_SHA = /(?<![0-9A-Za-z])([0-9a-f]{7,40})(?![0-9A-Za-z])/g;
+const PULL_REQUEST = /(?<![0-9A-Za-z])PR\s+#(\d+)(?![0-9])/g;
+
+export function renderMarkdown(md: string, options: MarkdownOptions = {}): string {
   let html = md;
 
   html = html.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -22,6 +32,11 @@ export function renderMarkdown(md: string): string {
     }
     inList = false;
     listType = null;
+  }
+
+  const { commitBaseUrl, pullRequestBaseUrl } = options;
+  function inline(text: string): string {
+    return inlineMarkdown(text, commitBaseUrl, pullRequestBaseUrl);
   }
 
   for (let i = 0; i < lines.length; i++) {
@@ -58,7 +73,7 @@ export function renderMarkdown(md: string): string {
     if (heading) {
       flushList();
       const level = heading[1].length;
-      const content = inlineMarkdown(heading[2]);
+      const content = inline(heading[2]);
       out.push(`<h${level}>${content}</h${level}>`);
       continue;
     }
@@ -93,7 +108,7 @@ export function renderMarkdown(md: string): string {
           i = rowIndex;
           cursor = rowIndex + 1;
         }
-        out.push(renderTable(tableHeader, alignments, rows));
+        out.push(renderTable(tableHeader, alignments, rows, inline));
         continue;
       }
     }
@@ -105,7 +120,7 @@ export function renderMarkdown(md: string): string {
         listType = "ul";
       }
       inList = true;
-      listBuf.push(`<li>${inlineMarkdown(ulItem[1])}</li>`);
+      listBuf.push(`<li>${inline(ulItem[1])}</li>`);
       continue;
     }
 
@@ -116,12 +131,12 @@ export function renderMarkdown(md: string): string {
         listType = "ol";
       }
       inList = true;
-      listBuf.push(`<li>${inlineMarkdown(olItem[1])}</li>`);
+      listBuf.push(`<li>${inline(olItem[1])}</li>`);
       continue;
     }
 
     flushList();
-    out.push(`<p>${inlineMarkdown(line)}</p>`);
+    out.push(`<p>${inline(line)}</p>`);
   }
 
   flushList();
@@ -196,19 +211,24 @@ function parseTableAlignments(line: string): TableAlignment[] {
   });
 }
 
-function renderTable(headers: string[], alignments: TableAlignment[], rows: string[][]): string {
+function renderTable(
+  headers: string[],
+  alignments: TableAlignment[],
+  rows: string[][],
+  inline: (text: string) => string,
+): string {
   const cellStyle = (index: number) => {
     const alignment = alignments[index];
     return alignment ? ` style="text-align: ${alignment}"` : "";
   };
 
   const head = headers
-    .map((cell, index) => `<th${cellStyle(index)}>${inlineMarkdown(cell)}</th>`)
+    .map((cell, index) => `<th${cellStyle(index)}>${inline(cell)}</th>`)
     .join("");
   const body = rows
     .map((row) => {
       const cells = headers
-        .map((_, index) => `<td${cellStyle(index)}>${inlineMarkdown(row[index] ?? "")}</td>`)
+        .map((_, index) => `<td${cellStyle(index)}>${inline(row[index] ?? "")}</td>`)
         .join("");
       return `<tr>${cells}</tr>`;
     })
@@ -217,7 +237,7 @@ function renderTable(headers: string[], alignments: TableAlignment[], rows: stri
   return `<div class="md-table"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
-function inlineMarkdown(text: string): string {
+function inlineMarkdown(text: string, commitBaseUrl?: string, pullRequestBaseUrl?: string): string {
   let s = escapeHtml(text);
 
   s = s.replace(/\\`/g, "\x00CODEBACKTICK\x00");
@@ -229,6 +249,8 @@ function inlineMarkdown(text: string): string {
   s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
   s = s.replace(/\x00CODEBACKTICK\x00/g, "`");
 
+  if (commitBaseUrl || pullRequestBaseUrl) s = linkReferences(s, commitBaseUrl, pullRequestBaseUrl);
+
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/\*(.+?)\*/g, "<em>$1</em>");
   s = s.replace(/~~(.+?)~~/g, "<s>$1</s>");
@@ -238,4 +260,24 @@ function inlineMarkdown(text: string): string {
   s = s.replace(/\n/g, "<br>");
 
   return s;
+}
+
+/**
+ * Links bare commit SHAs and PR references the way GitHub does in release notes,
+ * skipping existing links and code.
+ */
+function linkReferences(html: string, commitBaseUrl?: string, pullRequestBaseUrl?: string): string {
+  const commitBase = commitBaseUrl?.replace(/\/+$/, "");
+  const pullBase = pullRequestBaseUrl?.replace(/\/+$/, "");
+  const anchor = (href: string, label: string) =>
+    `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  // A tag with attributes carries inline text (links, strong, code...), so only bare tags are skipped.
+  return html.replace(/(<[^>]*>)|([^<]+)/g, (match, tag: string | undefined, text: string | undefined) => {
+    if (tag !== undefined && !/^<[A-Za-z]+\s/.test(tag)) return match;
+    if (text === undefined) return match;
+    let result = text;
+    if (pullBase) result = result.replace(PULL_REQUEST, (_, number: string) => anchor(`${pullBase}/${number}`, `PR #${number}`));
+    if (commitBase) result = result.replace(COMMIT_SHA, (sha) => anchor(`${commitBase}/${sha}`, sha));
+    return result;
+  });
 }

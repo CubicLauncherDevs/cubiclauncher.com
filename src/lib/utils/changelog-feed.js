@@ -1,6 +1,8 @@
 export const CHANGELOG_REPOSITORY = "CubicLauncherDevs/CubicLauncher";
 export const RELEASES_URL = `https://github.com/${CHANGELOG_REPOSITORY}/releases`;
 export const CHANGELOG_FEED_PATH = "/api/v1/changelogs.json";
+export const COMMITS_URL = `https://github.com/${CHANGELOG_REPOSITORY}/commit`;
+export const PULL_REQUESTS_URL = `https://github.com/${CHANGELOG_REPOSITORY}/pull`;
 
 /**
  * @typedef {object} LauncherRelease

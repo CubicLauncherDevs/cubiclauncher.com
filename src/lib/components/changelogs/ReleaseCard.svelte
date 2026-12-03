@@ -2,10 +2,14 @@
   import { t, currentLocale, getDateLocale } from "$lib/i18n";
   import { renderMarkdown } from "$lib/utils/markdown";
   import type { LauncherRelease } from "$lib/utils/releases";
+  import { COMMITS_URL, PULL_REQUESTS_URL } from "$lib/utils/changelog-feed.js";
   import IconArrowUpRight from "~icons/ph/arrow-up-right";
 
   let { release }: { release: LauncherRelease } = $props();
-  const notes = $derived(renderMarkdown(release.body));
+  const notes = $derived(renderMarkdown(release.body, {
+    commitBaseUrl: COMMITS_URL,
+    pullRequestBaseUrl: PULL_REQUESTS_URL,
+  }));
   const date = $derived(new Intl.DateTimeFormat(getDateLocale($currentLocale), {
     day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   }).format(new Date(release.publishedAt)));
