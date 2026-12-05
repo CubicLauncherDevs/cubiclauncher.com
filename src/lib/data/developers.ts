@@ -133,6 +133,12 @@ export const contributors: Developer[] = [
     role: "Colaborador",
     roleKey: "developers.role17",
     github: "Mel-Roses"
+  },
+  {
+    name: "ytzcapibara",
+    role: "Colaborador",
+    roleKey: "developers.role18",
+    github: "ytzcapibara"
   }
 ];
 
