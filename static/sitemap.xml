@@ -809,6 +809,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cubiclauncher.org/themes/ytzcapibara-itsukinakano</loc>
+    <lastmod>2026-12-05T14:50:50.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.cubiclauncher.org/themes/ytzcapibara-itsukinakano/V1</loc>
+    <lastmod>2026-12-05T14:50:50.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cubiclauncher.org/themes/holman-arctic-glass</loc>
     <lastmod>2026-10-13T22:11:35.000Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -1147,6 +1159,12 @@
   <url>
     <loc>https://www.cubiclauncher.org/themes/author/unr4n</loc>
     <lastmod>2026-07-24T06:34:20.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cubiclauncher.org/themes/author/ytzcapibara</loc>
+    <lastmod>2026-12-05T14:50:50.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
