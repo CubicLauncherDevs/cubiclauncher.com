@@ -2,9 +2,19 @@
   "schemaVersion": 1,
   "repository": "CubicLauncherDevs/CubicLauncher",
   "source": "https://github.com/CubicLauncherDevs/CubicLauncher/releases",
-  "generatedAt": "2026-12-06T01:41:04.343Z",
+  "generatedAt": "2026-12-06T23:16:14.901Z",
   "notesFormat": "markdown",
   "releases": [
+    {
+      "id": 471613809,
+      "tag": "v38.0.2-beta.1",
+      "name": "CubicLauncher v38.0.2-beta.1",
+      "body": "# Correcciones\r\n\r\n- Respetar `os.versionRange` de Windows al elegir el recolector GC en manifiestos 26.2+. ([cf2dfe8](https://github.com/CubicLauncherDevs/CubicLauncher/commit/cf2dfe8aa8b3c1b678787530487a95993f40e706))\r\n- Completar el arranque de manifiestos 26.2+: evitar múltiples recolectores, revertir el ajuste de classpath con clasificador y restaurar los diagnósticos. ([21422c8](https://github.com/CubicLauncherDevs/CubicLauncher/commit/21422c85494dc0926fce1a7e7d5855043ac1320b))\r\n- Corregir el parseo y evaluación de manifiestos 26.2+: `default-user-jvm`, reglas de features, orden de coincidencias, `natives_subdir` y filtrado de nativos por arquitectura. ([52fc576](https://github.com/CubicLauncherDevs/CubicLauncher/commit/52fc57697c6299d5164d7fc45be2d06a57dfd6f5))\r\n\r\n# Mantenimiento\r\n\r\n- Actualizar la versión a 38.0.2-beta.1 y el `cargoHash` de Nix. ([d476356](https://github.com/CubicLauncherDevs/CubicLauncher/commit/d4763567d5e427de4bcb0fc4719e301af2b96d39))",
+      "publishedAt": "2026-12-06T23:10:09Z",
+      "updatedAt": "2026-12-06T23:10:09Z",
+      "prerelease": true,
+      "htmlUrl": "https://github.com/CubicLauncherDevs/CubicLauncher/releases/tag/v38.0.2-beta.1"
+    },
     {
       "id": 470787202,
       "tag": "v38.0.1",
