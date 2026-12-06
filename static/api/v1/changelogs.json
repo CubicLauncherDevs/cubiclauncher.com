@@ -2,9 +2,19 @@
   "schemaVersion": 1,
   "repository": "CubicLauncherDevs/CubicLauncher",
   "source": "https://github.com/CubicLauncherDevs/CubicLauncher/releases",
-  "generatedAt": "2026-12-01T03:45:35.100Z",
+  "generatedAt": "2026-12-06T01:41:04.343Z",
   "notesFormat": "markdown",
   "releases": [
+    {
+      "id": 470787202,
+      "tag": "v38.0.1",
+      "name": "CubicLauncher v38.0.1",
+      "body": "#  Novedades\r\n- Accesos directos de instancia desde el menú de la sidebar. (19da6695)\r\n\r\n# Correcciones\r\n- Diagnósticos: arreglar el sufijo del manifest y detectar librerías nativas de LWJGL faltantes. (be0db145, 332c7ebd)\r\n- Corregir el classpath de librerías con clasificador para que cada variante mantenga su entrada. (d1c76ccf)\r\n- Nix: actualizar los hashes de node_modules y cargoHash. (72e89fc7, 2e59fe81)\r\n- FreeType: reparar versiones vulnerables. (2cf1e570)\r\n\r\n# Rendimiento\r\n- Detectar conflictos de mods en el backend del market. (e3ff82e4)\r\n- Reducir la carga del header, la vista de instancia y la sidebar. (23ce7dc8, PR #68)\r\n- Mover el desenfoque del fondo de los modales a una capa propia. (e080b664, PR #66)\r\n\r\n# Núcleo\r\n- Crear y administrar accesos directos de instancias. (aee78feb)\r\n\r\n# Mantenimiento\r\n- Actualizar cookie a 0.18.3. (72219848)\r\n- Eliminar espacios sobrantes al final de launcherService. (69b6ac8d)\r\n- Actualizar la versión a 38.0.1. (fa0e87c2)\r\n\r\n# Tests\r\n- Comparar las entradas del classpath como rutas en zellkern. (8795ebc8)\r\n\r\n# Documentación\r\n- Prohibir que agentes de IA figuren como contribuidores. (3f65d5e7)\r\n- Agregar la AI Slop Reduction Policy para agentes de IA. (ec8bb871)",
+      "publishedAt": "2026-12-06T01:23:55Z",
+      "updatedAt": "2026-12-06T01:23:55Z",
+      "prerelease": false,
+      "htmlUrl": "https://github.com/CubicLauncherDevs/CubicLauncher/releases/tag/v38.0.1"
+    },
     {
       "id": 464241557,
       "tag": "v38.0.0",
