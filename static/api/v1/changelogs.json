@@ -2,9 +2,19 @@
   "schemaVersion": 1,
   "repository": "CubicLauncherDevs/CubicLauncher",
   "source": "https://github.com/CubicLauncherDevs/CubicLauncher/releases",
-  "generatedAt": "2026-12-06T23:16:14.901Z",
+  "generatedAt": "2026-12-07T05:04:40.531Z",
   "notesFormat": "markdown",
   "releases": [
+    {
+      "id": 471828976,
+      "tag": "v38.0.2-beta.2",
+      "name": "CubicLauncher v38.0.2-beta.2",
+      "body": "# Novedades\r\n- Mostrar las descargas de la sidebar compacta como notificaciones con progreso. (fdc7bd8 (https://github.com/CubicLauncherDevs/CubicLauncher/commit/fdc7bd87a2627506b51d8dd2cd15ee64c0a231ba))\r\n\r\n# Correcciones\r\n- Validar y extraer nativos de forma atómica. (90c6418 (https://github.com/CubicLauncherDevs/CubicLauncher/commit/90c6418e1c4c42dc9f226ddeb9ee8aa0849c3d2b))\r\n- Aplicar la versión seleccionada al reparar una instancia y filtrar snapshots/alpha según la configuración. (cced103 (https://github.com/CubicLauncherDevs/CubicLauncher/commit/cced1033c501fe501f0577a268952a096dfd4047))\r\n\r\n# Mantenimiento\r\n- Actualizar crc32fast a 1.5.6. (c8237ef (https://github.com/CubicLauncherDevs/CubicLauncher/commit/c8237ef7c197992c9b2c933b4c89f640014946cf))\r\n- Actualizar la versión a 38.0.2-beta.2 y el cargoHash de Nix. (b478d7f (https://github.com/CubicLauncherDevs/CubicLauncher/commit/b478d7ffdaab35c6911c5b5c8589e43e3c46ed14), 56813d6 (https://github.com/CubicLauncherDevs/CubicLauncher/commit/56813d6450d8699c457235a647762e0330f1c1b3))",
+      "publishedAt": "2026-12-07T05:00:24Z",
+      "updatedAt": "2026-12-07T05:00:24Z",
+      "prerelease": true,
+      "htmlUrl": "https://github.com/CubicLauncherDevs/CubicLauncher/releases/tag/v38.0.2-beta.2"
+    },
     {
       "id": 471613809,
       "tag": "v38.0.2-beta.1",
