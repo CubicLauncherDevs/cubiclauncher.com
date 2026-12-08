@@ -2,9 +2,19 @@
   "schemaVersion": 1,
   "repository": "CubicLauncherDevs/CubicLauncher",
   "source": "https://github.com/CubicLauncherDevs/CubicLauncher/releases",
-  "generatedAt": "2026-12-07T05:04:40.531Z",
+  "generatedAt": "2026-12-08T02:13:06.050Z",
   "notesFormat": "markdown",
   "releases": [
+    {
+      "id": 473126776,
+      "tag": "v38.0.2",
+      "name": "CubicLauncher v38.0.2",
+      "body": "#  Novedades\r\n- Diagnósticos: ofrecer pasos manuales al fallar librerías nativas de LWJGL o AWT, además de un chequeo para elegir el Java requerido por la versión. (c63b19b3)\r\n- Mostrar las descargas de la sidebar compacta como notificaciones persistentes con progreso. (fdc7bd87)\r\n\r\n# Correcciones\r\n- Instancias: aplicar la versión seleccionada al reparar y filtrar snapshots/alpha según la configuración. (cced1033)\r\n- Nativos: validar y extraer de forma atómica para evitar DLLs inválidos y reparar instalaciones afectadas. (90c6418e, PR #69)\r\n- Zellkern: respetar `os.versionRange` de Windows al elegir el recolector GC en manifiestos 26.2+. (cf2dfe8a)\r\n- Zellkern: completar el arranque de manifiestos 26.2+: evitar múltiples recolectores, revertir el ajuste de classpath con clasificador y restaurar los diagnósticos. (21422c85)\r\n- Zellkern: corregir el parseo y la evaluación de manifiestos 26.2+: `default-user-jvm`, reglas de features, orden de coincidencias, `natives_subdir` y filtrado de nativos por arquitectura. (52fc5769)\r\n- Nix: actualizar los hashes de `cargoHash`. (56813d64, 9ecfdb94, dfe9a528)\r\n\r\n# Mantenimiento\r\n- Actualizar crc32fast a 1.5.6. (c8237ef7, PR #69)\r\n- Actualizar la versión a 38.0.2. (e5ca1645)",
+      "publishedAt": "2026-12-08T02:09:29Z",
+      "updatedAt": "2026-12-08T02:09:29Z",
+      "prerelease": false,
+      "htmlUrl": "https://github.com/CubicLauncherDevs/CubicLauncher/releases/tag/v38.0.2"
+    },
     {
       "id": 471828976,
       "tag": "v38.0.2-beta.2",
