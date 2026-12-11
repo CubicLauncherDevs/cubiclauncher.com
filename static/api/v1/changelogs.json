@@ -2,9 +2,19 @@
   "schemaVersion": 1,
   "repository": "CubicLauncherDevs/CubicLauncher",
   "source": "https://github.com/CubicLauncherDevs/CubicLauncher/releases",
-  "generatedAt": "2026-12-08T02:13:06.050Z",
+  "generatedAt": "2026-12-11T10:23:16.381Z",
   "notesFormat": "markdown",
   "releases": [
+    {
+      "id": 477724231,
+      "tag": "v39.0.0-beta.1",
+      "name": "CubicLauncher v39.0.0-beta.1",
+      "body": "   # Novedades                                                                                \r\n   - Imágenes: servir avatares y skins por asset protocol content-addressed en vez de data    \r\n URLs. (40c1e26f, PR #71)                                                                     \r\n   - Backend: estabilizar arranque (init ordenado por dependencias), coalesce de `DProgress`  \r\n a 10 Hz y estado de logs unificado en `LogState`. (6853cf01)                                 \r\n   - Backend: serializar errores con `serde_json` tipado en lugar del escape manual.          \r\n (613d21c6)                                                                                   \r\n                                                                                              \r\n   # Correcciones                                                                             \r\n   - Market: reemplazar todas las copias de un mod al cambiar de versión, conservando el      \r\n estado deshabilitado y protegiendo los packs. (26733f3d)                                     \r\n   - Market: corregir dependencias de mods de CurseForge (loaders, URLs faltantes,            \r\n duplicados). (74477623)                                                                      \r\n   - Market: respetar la versión elegida al resolver dependencias. (d107b228)                 \r\n   - Market: serializar operaciones masivas de mods para evitar fallos por lock de archivos.  \r\n (f27009f0)                                                                                   \r\n   - Eventos: `set_status` ahora emite `InstanceStatusChanged` para evitar re-fetch completo  \r\n en cada transición. (e4c08d5f)                                                               \r\n                                                                                              \r\n   # Mantenimiento                                                                            \r\n   - Descargas: reducir concurrencia de 128 a 32 para evitar throttling del CDN. (deb0838d)   \r\n   - Actualizar `cargo.lock`. (b1a81277)                                                      \r\n   - Actualizar la versión a 39.0.0-beta.1. (2c9c5e60) ",
+      "publishedAt": "2026-12-11T05:49:19Z",
+      "updatedAt": "2026-12-11T05:49:19Z",
+      "prerelease": true,
+      "htmlUrl": "https://github.com/CubicLauncherDevs/CubicLauncher/releases/tag/v39.0.0-beta.1"
+    },
     {
       "id": 473126776,
       "tag": "v38.0.2",
