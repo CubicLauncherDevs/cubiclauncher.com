@@ -1,11 +1,20 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import HeroBackground from "./HeroBackground.svelte";
+  import SantaHat from "./SantaHat.svelte";
   import Logo from "$lib/Logo.svelte";
   import { t } from "$lib/i18n";
+  import { isHolidaySeason } from "$lib/utils/seasonal";
   import IconDownload from "~icons/ph/download-simple";
   import IconPalette from "~icons/ph/palette";
   import IconGithub from "~icons/simple-icons/github";
   import IconCoffee from "~icons/ph/coffee";
+
+  let holiday = $state(false);
+
+  onMount(() => {
+    holiday = isHolidaySeason();
+  });
 </script>
 
 <section
@@ -13,19 +22,29 @@
   class="relative min-h-105 lg:min-h-130 flex items-center overflow-hidden"
   style="isolation: isolate;"
 >
-  <HeroBackground />
+  <HeroBackground {holiday} />
 
   <div
     class="hero-content relative z-10 w-full mx-auto px-4 lg:px-6 py-16 text-left"
     style="max-width: var(--discord-max-width);"
   >
     <div class="flex items-center gap-2 mb-0 max-w-150">
-      <Logo
-        width="3.5rem"
-        height="3.5rem"
-        color="var(--cl-text)"
-        className="shrink-0 -ml-1"
-      />
+      <span class="relative inline-flex shrink-0 -ml-1">
+        <Logo
+          width="3.5rem"
+          height="3.5rem"
+          color="var(--cl-text)"
+          className="shrink-0"
+        />
+        {#if holiday}
+          <div
+            class="absolute left-0 w-full pointer-events-none"
+            style="top: -31.25%; height: 131.25%;"
+          >
+            <SantaHat color="var(--cl-text)" class="w-full h-full" />
+          </div>
+        {/if}
+      </span>
       <h1
         class="text-[28px] sm:text-[34px] lg:text-[40px] font-semibold leading-[1.15] text-cl-text"
       >
