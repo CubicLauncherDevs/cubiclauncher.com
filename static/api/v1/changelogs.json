@@ -2,9 +2,19 @@
   "schemaVersion": 1,
   "repository": "CubicLauncherDevs/CubicLauncher",
   "source": "https://github.com/CubicLauncherDevs/CubicLauncher/releases",
-  "generatedAt": "2026-12-11T10:23:16.381Z",
+  "generatedAt": "2026-12-12T03:51:16.095Z",
   "notesFormat": "markdown",
   "releases": [
+    {
+      "id": 479025564,
+      "tag": "v39.0.0-beta.2",
+      "name": "CubicLauncher v39.0.0-beta.2",
+      "body": "## CubicLauncher 39.0.0-beta.2\r\n\r\n### Novedades\r\n\r\n- **Forge Legacy**: soporte para Minecraft 1.1 a 1.7.\r\n- **Marketplace**: los mods ahora instalan sus dependencias obligatorias; las dependencias ya no se descargan duplicadas (\"sin clones\"), y el mapa cruzado distingue versiones estables de opcionales.\r\n- **Sidebar**: ancho redimensionable con colapso animado, y skeleton animado en el avatar del perfil mientras carga.\r\n- **Perfil**: el panel se desliza al entrar y salir.\r\n- **Discord**: la presencia de Rich Presence se muestra localizada según el idioma configurado.\r\n- **Notice**: nuevas notificaciones legales en la app.\r\n\r\n### Correcciones y rendimiento\r\n\r\n- **Skins**: los perfiles se cachean, evitando ráfagas de peticiones al abrir perfiles.\r\n- **Forge en Windows**: los separadores de rutas Maven ahora usan `/` también en Windows.\r\n- **macOS**: habilitado `pngio` para los accesos directos.\r\n- **Estabilidad**: los locks envenenados ya no provocan panics en el backend; errores centralizados en un único envelope.\r\n\r\n### Cambios internos\r\n\r\nRefactor sin cambios funcionales: backend dividido por submódulos (servicio del launcher, comandos de descarga por loader, validación de paths/locks), frontend descompuesto por dominio (marketplace, settings, API, shell), limpieza de código muerto y tipos sin uso, y textos hardcodeados migrados a traducciones.",
+      "publishedAt": "2026-12-12T00:40:45Z",
+      "updatedAt": "2026-12-12T00:40:45Z",
+      "prerelease": true,
+      "htmlUrl": "https://github.com/CubicLauncherDevs/CubicLauncher/releases/tag/v39.0.0-beta.2"
+    },
     {
       "id": 477724231,
       "tag": "v39.0.0-beta.1",
