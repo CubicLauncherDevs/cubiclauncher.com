@@ -1037,6 +1037,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cubiclauncher.org/themes/skypegg-frostline</loc>
+    <lastmod>2026-12-13T18:20:25.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.cubiclauncher.org/themes/skypegg-frostline/V1</loc>
+    <lastmod>2026-12-13T18:20:25.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cubiclauncher.org/themes/skypegg-marginalia</loc>
     <lastmod>2026-11-07T04:42:11.000Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -1206,7 +1218,7 @@
   </url>
   <url>
     <loc>https://www.cubiclauncher.org/themes/author/skypegg</loc>
-    <lastmod>2026-11-07T04:42:11.000Z</lastmod>
+    <lastmod>2026-12-13T18:20:25.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
