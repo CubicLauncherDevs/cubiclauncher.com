@@ -1061,6 +1061,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cubiclauncher.org/themes/skypegg-ribbon</loc>
+    <lastmod>2026-12-13T05:28:38.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.cubiclauncher.org/themes/skypegg-ribbon/V1</loc>
+    <lastmod>2026-12-13T05:28:38.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cubiclauncher.org/themes/skypegg-subaru</loc>
     <lastmod>2026-11-07T19:42:08.000Z</lastmod>
     <changefreq>weekly</changefreq>
