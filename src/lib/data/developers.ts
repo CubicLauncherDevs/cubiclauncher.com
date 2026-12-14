@@ -147,5 +147,10 @@ export const donors: Donor[] = [
     name: "dani-adbg",
     github: "dani-adbg",
     amount: 5,
+  },
+  {
+    name: "DevCheck",
+    github: "StevensBenavides",
+    amount: 15,
   }
 ];
