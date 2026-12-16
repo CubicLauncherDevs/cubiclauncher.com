@@ -2,9 +2,19 @@
   "schemaVersion": 1,
   "repository": "CubicLauncherDevs/CubicLauncher",
   "source": "https://github.com/CubicLauncherDevs/CubicLauncher/releases",
-  "generatedAt": "2026-12-13T18:38:51.234Z",
+  "generatedAt": "2026-12-16T23:49:43.085Z",
   "notesFormat": "markdown",
   "releases": [
+    {
+      "id": 485613989,
+      "tag": "v39.0.0-beta.3",
+      "name": "CubicLauncher v39.0.0-beta.3",
+      "body": "# Novedades\r\n- Crash Handler: agregar supervisión y diagnóstico de crashes con reportes TXT/ZIP, ventana independiente, logs persistentes e interfaz rediseñada. (eae0317c, 282c3547)\r\n- Temas: agregar tema Navidad con paleta propia y nombre traducido. (3e8102c9)\r\n\r\n# Correcciones\r\n- Tauri: centralizar la generación del contexto para evitar el símbolo `_EMBED_INFO_PLIST` duplicado en macOS. (5ce4c97b)\r\n\r\n# Rendimiento\r\n- Backend: optimizar el arranque y las tareas de fondo de instancias, versiones y temas. (cb6c1eb8)\r\n- Addons: optimizar la carga de packs, iconos y caché. (60c31ade)\r\n- Frontend: optimizar el renderizado de logs y agrupar las actualizaciones de progreso de descargas. (f63adb48)\r\n- Frontend: optimizar el arranque y el ciclo de vida de componentes y recursos. (3b6a20c2)\r\n- Medios: estabilizar las URLs de recursos de temas, liberar imágenes con blobs revocables, desmontar medios fuera de vista y acotar CORS en los protocolos locales. (89739c5b)\r\n\r\n# Mantenimiento\r\n- Nix: actualizar la versión de la derivación y el `cargoHash`. (5eff7b8b, 177ee3b5, d84664e6)\r\n",
+      "publishedAt": "2026-12-16T23:49:01Z",
+      "updatedAt": "2026-12-16T23:49:01Z",
+      "prerelease": true,
+      "htmlUrl": "https://github.com/CubicLauncherDevs/CubicLauncher/releases/tag/v39.0.0-beta.3"
+    },
     {
       "id": 479025564,
       "tag": "v39.0.0-beta.2",
