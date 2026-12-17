@@ -397,6 +397,7 @@
     "noResultsHint": "Essayez d'autres termes de recherche ou filtres",
     "tabThemes": "Themes",
     "tabPackages": "Packages",
+    "authorThemeCount": "{count, plural, one {# thème} other {# thèmes}}",
     "createYourOwn": "Vous voulez créer votre propre thème ?",
     "createYourOwnHint": "Publiez votre thème dans la communauté. Suivez le guide pas à pas et partagez-le sur notre dépôt GitHub.",
     "followGuide": "Suivez la guide",

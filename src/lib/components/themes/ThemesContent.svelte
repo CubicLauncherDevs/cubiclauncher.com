@@ -17,6 +17,7 @@
   } from "$lib/utils/theme-packages";
   import { clearThemeCache } from "$lib/utils/theme-cache";
   import { saveThemesListUrl } from "$lib/utils/theme-history";
+  import { developers, contributors } from "$lib/data/developers";
   import {
     buildSearchIndex,
     searchThemes,
@@ -29,6 +30,7 @@
   import ThemeCard from "./ThemeCard.svelte";
   import ThemeListRow from "./ThemeListRow.svelte";
   import PackageCard from "./PackageCard.svelte";
+  import AuthorCard from "./AuthorCard.svelte";
   import VerifiedBadge from "./VerifiedBadge.svelte";
   import IconMagnifyingGlass from "~icons/ph/magnifying-glass";
   import IconX from "~icons/ph/x";
@@ -62,21 +64,17 @@
   let refreshRotation = $state(0);
   const REFRESH_SPIN_DURATION_MS = 800;
 
-  type Tab = "themes" | "packages";
+  type Tab = "themes" | "packages" | "authors";
   let activeTab = $state<Tab>("themes");
   type ViewMode = "grid" | "list";
   let viewMode = $state<ViewMode>("grid");
 
   let searchQuery = $state("");
   let debouncedQuery = $state("");
-  let authorQuery = $state("");
-  let authorDropdownOpen = $state(false);
   let sortBy = $state<SortOption>("date-desc");
 
   let sortDropdownOpen = $state(false);
   let sortDropdownRef = $state<HTMLDivElement | null>(null);
-  let authorDropdownRef = $state<HTMLDivElement | null>(null);
-  let authorInputRef = $state<HTMLInputElement | null>(null);
   let searchDropdownRef = $state<HTMLDivElement | null>(null);
   let searchFocused = $state(false);
 
@@ -87,7 +85,20 @@
   const searchIndex = $derived(buildSearchIndex(themes));
   const authorEntries = $derived(getAuthorEntries(themes));
 
-  const itemsPerPage = $derived(activeTab === "packages" || viewMode === "grid" ? ITEMS_PER_PAGE_GRID : ITEMS_PER_PAGE_LIST);
+  const githubByAuthorSlug = $derived.by(() => {
+    const map = new Map<string, string>();
+    for (const dev of [...developers, ...contributors]) {
+      map.set(slugify(dev.github), dev.github);
+      map.set(slugify(dev.name), dev.github);
+    }
+    return map;
+  });
+
+  function getAuthorGithub(authorName: string): string | null {
+    return githubByAuthorSlug.get(slugify(authorName)) ?? null;
+  }
+
+  const itemsPerPage = $derived(activeTab === "packages" || activeTab === "authors" || viewMode === "grid" ? ITEMS_PER_PAGE_GRID : ITEMS_PER_PAGE_LIST);
 
   const filteredThemes = $derived.by(() => {
     let result = themes;
@@ -135,7 +146,11 @@
     Math.max(
       1,
       Math.ceil(
-        (activeTab === "themes" ? filteredThemes.length : filteredPackages.length) / itemsPerPage
+        (activeTab === "themes"
+          ? filteredThemes.length
+          : activeTab === "packages"
+            ? filteredPackages.length
+            : authorEntries.length) / itemsPerPage
       )
     )
   );
@@ -146,33 +161,31 @@
       : filteredPackages.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
   );
 
-  const totalItems = $derived(activeTab === "themes" ? filteredThemes.length : filteredPackages.length);
+  const paginatedAuthors = $derived(
+    authorEntries.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
+  );
+
+  const totalItems = $derived(
+    activeTab === "themes"
+      ? filteredThemes.length
+      : activeTab === "packages"
+        ? filteredPackages.length
+        : authorEntries.length
+  );
 
   const paginationStart = $derived((currentPage - 1) * itemsPerPage + 1);
   const paginationEnd = $derived(Math.min(currentPage * itemsPerPage, totalItems));
 
-  const hasActiveFilters = $derived(debouncedQuery || sortBy !== "date-desc");
-
-  const filteredAuthors = $derived.by(() => {
-    if (!authorDropdownOpen || !authorQuery.trim()) return [];
-    const q = authorQuery.toLowerCase();
-    return authorEntries
-      .filter(
-        (a) =>
-          a.name.toLowerCase().includes(q) ||
-          a.slug.includes(slugify(authorQuery))
-      )
-      .slice(0, 8);
-  });
+  const hasActiveFilters = $derived(activeTab !== "authors" && (debouncedQuery || sortBy !== "date-desc"));
 
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 
   function updateUrlParams() {
     const url = new URL($page.url);
-    if (activeTab === "packages") {
-      url.searchParams.set("tab", "packages");
-    } else {
+    if (activeTab === "themes") {
       url.searchParams.delete("tab");
+    } else {
+      url.searchParams.set("tab", activeTab);
     }
     if (debouncedQuery.trim()) {
       url.searchParams.set("search", debouncedQuery.trim());
@@ -203,7 +216,6 @@
     if (debounceTimer) clearTimeout(debounceTimer);
     searchQuery = "";
     debouncedQuery = "";
-    authorQuery = "";
     sortBy = "date-desc";
     currentPage = 1;
     updateUrlParams();
@@ -225,20 +237,9 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function selectAuthor(authorName: string) {
-    authorDropdownOpen = false;
-    authorQuery = "";
-    goto(`/themes/author/${slugify(authorName)}`);
-  }
-
   function selectSearchSuggestion(themeId: string) {
     searchFocused = false;
     window.location.href = `/themes/${themeId}`;
-  }
-
-  function closeDropdowns() {
-    authorDropdownOpen = false;
-    sortDropdownOpen = false;
   }
 
   function setTab(tab: Tab) {
@@ -329,8 +330,8 @@
     }
 
     const urlTab = url.searchParams.get("tab");
-    if (urlTab === "packages") {
-      activeTab = "packages";
+    if (urlTab === "packages" || urlTab === "authors") {
+      activeTab = urlTab;
     }
 
     const urlSearch = url.searchParams.get("search");
@@ -363,9 +364,6 @@
       const target = e.target as Node;
       if (sortDropdownRef && !sortDropdownRef.contains(target)) {
         sortDropdownOpen = false;
-      }
-      if (authorDropdownRef && !authorDropdownRef.contains(target)) {
-        authorDropdownOpen = false;
       }
       if (searchDropdownRef && !searchDropdownRef.contains(target)) {
         searchFocused = false;
@@ -458,9 +456,16 @@
           >
             {$t('themes.tabPackages')}
           </button>
+          <button
+            onclick={() => setTab("authors")}
+            class="px-3 py-1 text-xs font-medium rounded transition-colors {activeTab === 'authors' ? 'bg-cl-elevated text-cl-text border border-cl-border' : 'text-cl-muted hover:text-cl-text'}"
+          >
+            {$t('themes.authors')}
+          </button>
         </div>
 
         <!-- Search Bar -->
+        {#if activeTab !== "authors"}
         <div class="flex-1 min-w-0" bind:this={searchDropdownRef}>
           <div class="group relative">
             <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
@@ -548,9 +553,10 @@
             {/if}
           </div>
         </div>
+        {/if}
 
         <!-- View mode / refresh -->
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 sm:ml-auto">
           {#if activeTab === "themes"}
             <div class="inline-flex bg-cl-surface border border-cl-border rounded p-0.5">
               <button
@@ -587,109 +593,51 @@
 
       <!-- Filter Bar -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Author search with autocomplete -->
-          {#if activeTab === "themes"}
-            <div class="relative" bind:this={authorDropdownRef}>
-              <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-2 flex items-center pointer-events-none">
-                  <IconMagnifyingGlass class="w-3 h-3 text-cl-dim" />
-                </div>
-                <input
-                  bind:this={authorInputRef}
-                  type="text"
-                  bind:value={authorQuery}
-                  onfocus={() => authorDropdownOpen = true}
-                  placeholder={$t('themes.author')}
-                  class="inline-flex items-center gap-2 bg-cl-surface hover:bg-cl-elevated border border-cl-border rounded pl-7 pr-2 h-7 text-xs text-cl-text placeholder-cl-dim focus:outline-none focus:border-cl-border-hover transition-colors w-40"
-                />
-                {#if authorQuery}
-                  <button
-                    onclick={() => { authorQuery = ""; authorInputRef?.focus(); }}
-                    class="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 rounded text-cl-dim hover:text-cl-text transition-colors"
-                    aria-label={$t('themes.clearSearch')}
-                  >
-                    <IconX class="w-3 h-3" />
-                  </button>
+        {#if activeTab !== "authors"}
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Sort dropdown -->
+            <div class="relative" bind:this={sortDropdownRef}>
+              <button
+                onclick={() => sortDropdownOpen = !sortDropdownOpen}
+                class="inline-flex items-center gap-2 bg-cl-surface hover:bg-cl-elevated border border-cl-border rounded px-2.5 h-7 text-xs text-cl-text transition-colors"
+                aria-haspopup="listbox"
+                aria-expanded={sortDropdownOpen}
+              >
+                <span class="text-cl-dim">{$t('themes.sortBy')}:</span>
+                {#if SORT_LABEL_KEYS[sortBy]}
+                  <span>{$t(SORT_LABEL_KEYS[sortBy])}</span>
                 {/if}
-              </div>
+                <IconCaretDown class="w-3 h-3 text-cl-dim {sortDropdownOpen ? 'rotate-180' : ''} transition-transform" />
+              </button>
 
-              {#if authorDropdownOpen}
-                <div class="absolute left-0 top-full mt-1 z-20 w-52 bg-cl-surface border border-cl-border rounded shadow-lg shadow-black/20 overflow-hidden">
-                  <div class="max-h-52 overflow-y-auto py-1">
-                    {#each filteredAuthors as author}
+              {#if sortDropdownOpen}
+                <div class="absolute left-0 top-full mt-1 z-20 w-40 bg-cl-surface border border-cl-border rounded shadow-lg shadow-black/20 overflow-hidden">
+                  <div class="py-1">
+                    {#each sortOptions as opt}
                       <button
-                        onclick={() => selectAuthor(author.name)}
-                        class="w-full flex items-center justify-between px-2.5 py-1.5 text-xs transition-colors text-cl-muted hover:text-cl-text hover:bg-cl-elevated"
+                        onclick={() => { sortBy = opt; sortDropdownOpen = false; updateUrlParams(); }}
+                        class="w-full text-left px-2.5 py-1.5 text-xs transition-colors {sortBy === opt ? 'bg-cl-elevated text-cl-text' : 'text-cl-muted hover:text-cl-text hover:bg-cl-elevated'}"
                       >
-                        <span>{author.name}</span>
-                        <span class="text-cl-dim">{author.count}</span>
+                        {$t(SORT_LABEL_KEYS[opt])}
                       </button>
-                    {:else}
-                      {#if authorQuery.trim()}
-                        <div class="px-2.5 py-1.5 text-xs text-cl-muted">
-                          {$t('themes.noResults')}
-                        </div>
-                      {:else}
-                        {#each authorEntries.slice(0, 8) as author}
-                          <button
-                            onclick={() => selectAuthor(author.name)}
-                            class="w-full flex items-center justify-between px-2.5 py-1.5 text-xs transition-colors text-cl-muted hover:text-cl-text hover:bg-cl-elevated"
-                          >
-                            <span>{author.name}</span>
-                            <span class="text-cl-dim">{author.count}</span>
-                          </button>
-                        {/each}
-                      {/if}
                     {/each}
                   </div>
                 </div>
               {/if}
             </div>
-          {/if}
 
-          <!-- Sort dropdown -->
-          <div class="relative" bind:this={sortDropdownRef}>
-            <button
-              onclick={() => sortDropdownOpen = !sortDropdownOpen}
-              class="inline-flex items-center gap-2 bg-cl-surface hover:bg-cl-elevated border border-cl-border rounded px-2.5 h-7 text-xs text-cl-text transition-colors"
-              aria-haspopup="listbox"
-              aria-expanded={sortDropdownOpen}
-            >
-              <span class="text-cl-dim">{$t('themes.sortBy')}:</span>
-              {#if SORT_LABEL_KEYS[sortBy]}
-                <span>{$t(SORT_LABEL_KEYS[sortBy])}</span>
-              {/if}
-              <IconCaretDown class="w-3 h-3 text-cl-dim {sortDropdownOpen ? 'rotate-180' : ''} transition-transform" />
-            </button>
-
-            {#if sortDropdownOpen}
-              <div class="absolute left-0 top-full mt-1 z-20 w-40 bg-cl-surface border border-cl-border rounded shadow-lg shadow-black/20 overflow-hidden">
-                <div class="py-1">
-                  {#each sortOptions as opt}
-                    <button
-                      onclick={() => { sortBy = opt; sortDropdownOpen = false; updateUrlParams(); }}
-                      class="w-full text-left px-2.5 py-1.5 text-xs transition-colors {sortBy === opt ? 'bg-cl-elevated text-cl-text' : 'text-cl-muted hover:text-cl-text hover:bg-cl-elevated'}"
-                    >
-                      {$t(SORT_LABEL_KEYS[opt])}
-                    </button>
-                  {/each}
-                </div>
-              </div>
+            {#if hasActiveFilters}
+              <button
+                onclick={clearFilters}
+                class="text-[11px] text-cl-dim hover:text-cl-text underline underline-offset-4 decoration-cl-border-hover transition-all"
+              >
+                {$t('themes.clearAll')}
+              </button>
             {/if}
           </div>
+        {/if}
 
-          {#if hasActiveFilters}
-            <button
-              onclick={clearFilters}
-              class="text-[11px] text-cl-dim hover:text-cl-text underline underline-offset-4 decoration-cl-border-hover transition-all"
-            >
-              {$t('themes.clearAll')}
-            </button>
-          {/if}
-        </div>
-
-        <div class="text-[11px] text-cl-dim">
+        <div class="text-[11px] text-cl-dim sm:ml-auto">
           {$t('themes.showing', { values: { start: paginationStart, end: paginationEnd, total: totalItems } })}
         </div>
       </div>
@@ -711,7 +659,7 @@
 
     <!-- Results -->
     <div>
-      {#if (activeTab === "themes" && error && themes.length === 0) || (activeTab === "packages" && packagesError && packages.length === 0)}
+      {#if ((activeTab === "themes" || activeTab === "authors") && error && themes.length === 0) || (activeTab === "packages" && packagesError && packages.length === 0)}
         <div class="text-center py-12 rounded border border-cl-border bg-cl-surface">
           <p class="text-cl-muted text-sm mb-3">{activeTab === "themes" ? error : packagesError}</p>
           <button
@@ -721,7 +669,7 @@
             {$t('themeDetail.retry')}
           </button>
         </div>
-      {:else if (activeTab === "themes" && loading && !hasCached) || (activeTab === "packages" && packagesLoading && !hasPackagesCached)}
+      {:else if ((activeTab === "themes" || activeTab === "authors") && loading && !hasCached) || (activeTab === "packages" && packagesLoading && !hasPackagesCached)}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {#each Array(6) as _}
             <div class="bg-cl-surface border border-cl-border rounded overflow-hidden animate-pulse">
@@ -779,11 +727,19 @@
                 {/each}
               </div>
             {/if}
-          {:else}
+          {:else if activeTab === "packages"}
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {#each paginatedItems as item, i (item.slug)}
                 <div class="card-enter" style="animation-delay: {i * 40}ms">
                   <PackageCard pkg={item as ThemePackage} />
+                </div>
+              {/each}
+            </div>
+          {:else}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {#each paginatedAuthors as author, i (author.slug)}
+                <div class="card-enter" style="animation-delay: {i * 40}ms">
+                  <AuthorCard author={author} github={getAuthorGithub(author.name)} />
                 </div>
               {/each}
             </div>

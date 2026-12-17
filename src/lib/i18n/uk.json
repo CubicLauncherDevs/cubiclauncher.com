@@ -397,6 +397,7 @@
     "noResultsHint": "Спробуйте інші умови пошуку або фільтри",
     "tabThemes": "Теми",
     "tabPackages": "Пакети",
+    "authorThemeCount": "{count, plural, one {# тема} few {# теми} many {# тем} other {# теми}}",
     "createYourOwn": "Хочете створити власну тему?",
     "createYourOwnHint": "Опублікуйте свою тему для спільноти. Дотримуйтесь покрокового посібника та поділіться нею в нашому репозиторії на GitHub.",
     "followGuide": "Перейти до посібника",

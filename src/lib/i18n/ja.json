@@ -397,6 +397,7 @@
     "noResultsHint": "別の検索語やフィルターを試してください",
     "tabThemes": "テーマ",
     "tabPackages": "パッケージ",
+    "authorThemeCount": "{count} テーマ",
     "createYourOwn": "自分のテーマを作りませんか？",
     "createYourOwnHint": "テーマをコミュニティに公開しましょう。ステップバイステップのガイドに従い、GitHub リポジトリで共有してください。",
     "followGuide": "ガイドを見る",
