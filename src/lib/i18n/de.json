@@ -462,6 +462,8 @@
     "noPreview": "Keine Vorschau verfügbar",
     "selectVersion": "Version auswählen",
     "downloadHint": "Ein .cbth-Paket zum Importieren in CubicLauncher.",
+    "themeHash": "Theme-Hash",
+    "versionHash": "Versions-Hash",
     "viewSource": "Quellcode auf GitHub",
     "files": "Dateien",
     "filesHint": "Erkunde die Originaldateien dieser Version einschließlich der Vorschaubilder.",

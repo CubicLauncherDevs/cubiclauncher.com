@@ -1,5 +1,6 @@
 export interface ThemeVersion {
   version: string;
+  hash?: string;
   previewUrl: string | null;
   showcaseUrl: string | null;
   dirPath: string;
@@ -15,6 +16,7 @@ export type ThemeVerification = "none" | "verified" | "official";
 
 export interface Theme {
   id: string;
+  hash?: string;
   slug: string;
   name: string;
   author: string;

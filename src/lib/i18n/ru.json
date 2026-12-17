@@ -462,6 +462,8 @@
     "noPreview": "Предпросмотр недоступен",
     "selectVersion": "Выберите версию",
     "downloadHint": "Пакет .cbth, готовый к импорту в CubicLauncher.",
+    "themeHash": "Хеш темы",
+    "versionHash": "Хеш версии",
     "viewSource": "Посмотреть исходный код на GitHub",
     "files": "Файлы",
     "filesHint": "Изучите оригинальные файлы этой версии, включая её предпросмотры.",

@@ -6,6 +6,7 @@
   import { getThemeInheritance } from "$lib/utils/theme-inheritance";
   import DownloadThemeButton from "./DownloadThemeButton.svelte";
   import ThemeInheritance from "./ThemeInheritance.svelte";
+  import ThemeHash from "./ThemeHash.svelte";
   import IconCaretDown from "~icons/ph/caret-down";
 
   let {
@@ -121,6 +122,8 @@
               <span>{v.version}</span>
               <span>{themeAuthor}</span>
             </div>
+
+            <ThemeHash hash={v.hash} label={$t('themeDetail.versionHash')} />
 
             <DownloadThemeButton version={v} {themeName} baseTheme={inheritance?.baseTheme ?? null} label={$t('themeDetail.downloadZIP') + ' (' + v.version + ')'} />
             <a href={`/themes/${themeSlug}/${encodeURIComponent(v.version)}`} class="inline-block text-[11px] text-cl-muted underline underline-offset-4 hover:text-cl-text">{$t('themeDetail.versionDetails')}</a>

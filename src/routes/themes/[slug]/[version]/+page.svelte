@@ -12,6 +12,7 @@
   import ThemeInheritance from "$lib/components/themes/ThemeInheritance.svelte";
   import VerifiedBadge from "$lib/components/themes/VerifiedBadge.svelte";
   import ThemeSocialMeta from "$lib/components/themes/ThemeSocialMeta.svelte";
+  import ThemeHash from "$lib/components/themes/ThemeHash.svelte";
 
   let { data } = $props();
   let theme = $derived(data.theme);
@@ -175,6 +176,12 @@
               {$t('themeDetail.by')} <a href={authorUrl} class="text-cl-text hover:underline underline-offset-4 decoration-cl-border-hover transition-all">{theme.author}</a>
             </p>
             <p class="text-xs text-cl-dim mb-3">{$t('themeDetail.version')} {ver.version}</p>
+
+            {#if ver.hash}
+              <div class="mb-3">
+                <ThemeHash hash={ver.hash} label={$t('themeDetail.versionHash')} />
+              </div>
+            {/if}
 
             {#if inheritance}
               <div class="mb-3 rounded-md border border-cl-border bg-cl-base px-3 py-2.5">

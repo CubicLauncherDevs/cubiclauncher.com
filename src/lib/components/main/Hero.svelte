@@ -70,7 +70,7 @@
       </a>
       <a
         href="/themes"
-        class="inline-flex items-center justify-center gap-1.5 px-5 py-2 text-xs font-medium text-cl-text border border-cl-border hover:border-cl-border-hover hover:bg-cl-elevated rounded transition-colors"
+        class="inline-flex items-center justify-center gap-1.5 bg-cl-text text-cl-accent-inverse px-5 py-2 text-xs font-medium rounded hover:opacity-90 transition-opacity"
       >
         <IconPalette class="w-3.5 h-3.5" />
         {$t("hero.exploreThemes")}

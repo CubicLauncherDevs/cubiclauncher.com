@@ -7,6 +7,7 @@
   import DownloadThemeButton from "./DownloadThemeButton.svelte";
   import ThemeInheritance from "./ThemeInheritance.svelte";
   import VerifiedBadge from "./VerifiedBadge.svelte";
+  import ThemeHash from "./ThemeHash.svelte";
   import IconPalette from "~icons/ph/palette";
   import IconArrowsOut from "~icons/ph/arrows-out";
   import IconArrowUpRight from "~icons/ph/arrow-up-right";
@@ -99,4 +100,10 @@
     <div class="border-t border-cl-border px-4 py-3 sm:border-t-0"><dt class="text-[10px] text-cl-dim">{$t('themeDetail.updatedOn')}</dt><dd class="mt-1 text-xs font-medium">{latestDate ? formatDate(latestDate) : '—'}</dd></div>
     <div class="border-t border-cl-border px-4 py-3 sm:border-t-0"><dt class="text-[10px] text-cl-dim">{$t('themeDetail.customization')}</dt><dd class="mt-1 text-xs font-medium">{currentVer?.injectsCss ? $t('themeDetail.customCss') : $t('themeDetail.standardTheme')}</dd></div>
   </dl>
+  {#if theme.hash || currentVer?.hash}
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-cl-border bg-cl-base/50 px-4 py-3">
+      <ThemeHash hash={theme.hash} label={$t('themeDetail.themeHash')} />
+      <ThemeHash hash={currentVer?.hash} label={$t('themeDetail.versionHash')} />
+    </div>
+  {/if}
 </header>

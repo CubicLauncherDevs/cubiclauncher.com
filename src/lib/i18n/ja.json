@@ -462,6 +462,8 @@
     "noPreview": "プレビューは利用できません",
     "selectVersion": "バージョンを選択",
     "downloadHint": "CubicLauncher にインポートできる .cbth パッケージ。",
+    "themeHash": "テーマハッシュ",
+    "versionHash": "バージョンハッシュ",
     "viewSource": "GitHub でソースを見る",
     "files": "ファイル",
     "filesHint": "プレビューを含む、このバージョンの元のファイルを確認できます。",
