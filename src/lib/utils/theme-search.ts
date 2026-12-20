@@ -1,4 +1,4 @@
-import type { Theme, ThemePackage, AuthorEntry, SearchIndex } from "$lib/types/theme";
+import type { ThemeSummary, ThemePackage, AuthorEntry, SearchIndex } from "$lib/types/theme";
 
 export type SortOption = "name-asc" | "name-desc" | "author-asc" | "author-desc" | "date-desc" | "date-asc";
 
@@ -23,9 +23,9 @@ function tokenize(text: string): string[] {
   return Array.from(new Set(words));
 }
 
-export function buildSearchIndex(themes: Theme[]): SearchIndex {
+export function buildSearchIndex(themes: ThemeSummary[]): SearchIndex {
   const byWord = new Map<string, Set<string>>();
-  const byId = new Map<string, Theme>();
+  const byId = new Map<string, ThemeSummary>();
 
   for (const theme of themes) {
     byId.set(theme.id, theme);
@@ -59,7 +59,7 @@ function termMatches(word: string, term: string): boolean {
   return false;
 }
 
-function relevanceScore(theme: Theme, query: string, terms: string[]): number {
+function relevanceScore(theme: ThemeSummary, query: string, terms: string[]): number {
   const name = theme.name.toLowerCase();
   const author = theme.author.toLowerCase();
   const slug = theme.slug.toLowerCase();
@@ -84,7 +84,7 @@ function relevanceScore(theme: Theme, query: string, terms: string[]): number {
   return score;
 }
 
-export function searchThemes(query: string, index: SearchIndex): Theme[] {
+export function searchThemes(query: string, index: SearchIndex): ThemeSummary[] {
   const terms = tokenize(query);
   if (terms.length === 0) return [];
 
@@ -128,7 +128,7 @@ export function searchThemes(query: string, index: SearchIndex): Theme[] {
   return ranked;
 }
 
-export function buildAuthorIndex(themes: Theme[]): Map<string, AuthorEntry> {
+export function buildAuthorIndex(themes: ThemeSummary[]): Map<string, AuthorEntry> {
   const authors = new Map<string, AuthorEntry>();
 
   for (const theme of themes) {
@@ -160,7 +160,7 @@ export function buildAuthorIndex(themes: Theme[]): Map<string, AuthorEntry> {
   return authors;
 }
 
-export function getAuthorEntries(themes: Theme[]): AuthorEntry[] {
+export function getAuthorEntries(themes: ThemeSummary[]): AuthorEntry[] {
   const index = buildAuthorIndex(themes);
   return Array.from(index.values()).sort((a, b) =>
     a.name.localeCompare(b.name)
@@ -168,15 +168,15 @@ export function getAuthorEntries(themes: Theme[]): AuthorEntry[] {
 }
 
 export function getThemesByAuthorSlug(
-  themes: Theme[],
+  themes: ThemeSummary[],
   authorSlug: string
-): Theme[] {
+): ThemeSummary[] {
   const index = buildAuthorIndex(themes);
   return index.get(authorSlug)?.themes ?? [];
 }
 
 export function findAuthorBySlug(
-  themes: Theme[],
+  themes: ThemeSummary[],
   authorSlug: string
 ): AuthorEntry | null {
   return buildAuthorIndex(themes).get(authorSlug) ?? null;
@@ -220,7 +220,7 @@ function dateCompare(a: string | null | undefined, b: string | null | undefined,
   return desc ? b.localeCompare(a) : a.localeCompare(b);
 }
 
-type SortableItem = Pick<Theme | ThemePackage, "name" | "author" | "date">;
+type SortableItem = Pick<ThemeSummary | ThemePackage, "name" | "author" | "date">;
 
 export function sortItems<T extends SortableItem>(items: T[], sortBy: SortOption): T[] {
   const sorted = [...items];

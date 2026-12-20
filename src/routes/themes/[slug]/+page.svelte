@@ -51,7 +51,7 @@
     theme?.versions.find((v) => v.version === selectedVersion) || theme?.versions[0] || null
   );
 
-  let inheritance = $derived(getThemeInheritance(currentVer, data.allThemes ?? []));
+  let inheritance = $derived(getThemeInheritance(currentVer, data.baseThemes ?? []));
 
   let activityEvents = $derived(
     theme.versions.flatMap((version) => version.date ? [{
@@ -177,7 +177,7 @@
                 </div>
               {/if}
             {:else if activeTab === 'versions'}
-              <VersionTimeline versions={sortedVersions} latestVersion={theme.latestVersion} themeName={theme.name} themeAuthor={theme.author} themeSlug={theme.slug} themes={data.allThemes ?? []} {expandedVersion} onToggleVersion={toggleVersion} />
+              <VersionTimeline versions={sortedVersions} latestVersion={theme.latestVersion} themeName={theme.name} themeAuthor={theme.author} themeSlug={theme.slug} themes={data.baseThemes ?? []} {expandedVersion} onToggleVersion={toggleVersion} />
             {:else if currentVer}
               {#key `${theme.slug}/${currentVer.version}`}<ThemeFiles version={currentVer} />{/key}
             {/if}

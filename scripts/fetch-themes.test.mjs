@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { patchThemeUrls } from './fetch-themes.mjs';
+import { patchThemeUrls, toThemeSummary } from './fetch-themes.mjs';
 
 test('preserva la herencia al normalizar URLs de tema y versiones', () => {
   const theme = {
@@ -51,4 +51,35 @@ test('no agrega campos de herencia cuando el tema no hereda', () => {
   assert.equal('extends' in patched, false);
   assert.equal('extendsTheme' in patched, false);
   assert.equal('extends' in patched.versions[0], false);
+});
+
+test('genera resúmenes ligeros sin versiones ni archivos', () => {
+  const summary = toThemeSummary({
+    id: 'demo',
+    slug: 'demo',
+    name: 'Demo',
+    author: 'CubicLauncher',
+    tags: ['dark'],
+    description: 'Un tema',
+    verified: true,
+    latestVersion: 'V2',
+    previewUrl: 'https://example.com/preview.png',
+    date: '2026-01-02T00:00:00.000Z',
+    dirPath: 'src/Demo',
+    versions: [{ version: 'V2', files: [{ name: 'a.css', url: 'https://example.com/a.css' }] }],
+  });
+
+  assert.deepEqual(summary, {
+    id: 'demo',
+    slug: 'demo',
+    name: 'Demo',
+    author: 'CubicLauncher',
+    tags: ['dark'],
+    description: 'Un tema',
+    verified: true,
+    latestVersion: 'V2',
+    previewUrl: 'https://example.com/preview.png',
+    date: '2026-01-02T00:00:00.000Z',
+  });
+  assert.equal('versions' in summary, false);
 });

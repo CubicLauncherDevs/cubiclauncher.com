@@ -4,8 +4,7 @@
   import { slugify } from "$lib/utils/theme-search";
   import { renderMarkdown } from "$lib/utils/markdown";
   import { getCanonicalUrl } from "$lib/utils/site.js";
-  import { getThemeVerification } from "$lib/utils/themes";
-  import { getThemeInheritance } from "$lib/utils/theme-inheritance";
+  import { getThemeVerification } from "$lib/utils/theme-summary";
   import { goToThemesList } from "$lib/utils/theme-history";
   import IconImage from "~icons/ph/image";
   import DownloadThemeButton from "$lib/components/themes/DownloadThemeButton.svelte";
@@ -17,7 +16,7 @@
   let { data } = $props();
   let theme = $derived(data.theme);
   let ver = $derived(data.version);
-  let inheritance = $derived(getThemeInheritance(ver, data.allThemes ?? []));
+  let inheritance = $derived(data.inheritance ?? null);
 
   let slug = $derived($page.params.slug as string);
   let versionName = $derived($page.params.version as string);

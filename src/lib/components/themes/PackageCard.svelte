@@ -7,6 +7,7 @@
   let { pkg }: { pkg: ThemePackage } = $props();
 
   let imgLoaded = $state(false);
+  let imgFailed = $state(false);
 </script>
 
 <div class="group flex flex-col bg-cl-surface border border-cl-border rounded overflow-hidden hover:border-cl-border-hover hover:bg-cl-elevated transition-colors h-full cursor-pointer">
@@ -14,15 +15,18 @@
     href="/themes/packs/{pkg.slug}"
     class="block aspect-video bg-cl-elevated relative overflow-hidden"
   >
-    {#if pkg.previewUrl}
+    {#if pkg.previewUrl && !imgFailed}
       <img
         src={pkg.previewUrl}
         alt={pkg.name}
+        width="400"
+        height="225"
         loading="lazy"
         decoding="async"
         fetchpriority="low"
         class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 {imgLoaded ? 'opacity-100' : 'opacity-0'}"
         onload={() => (imgLoaded = true)}
+        onerror={() => (imgFailed = true)}
       />
     {:else}
       <div class="w-full h-full flex items-center justify-center text-cl-dim">

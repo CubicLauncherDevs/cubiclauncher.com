@@ -12,6 +12,7 @@ import IconArrowLeft from "~icons/ph/arrow-left";
 
   let { data } = $props();
   let author = $derived(data.author);
+  let authorActivity = $derived(data.activity ?? []);
 
   let canonicalUrl = $derived(getCanonicalUrl($page.url.pathname));
 
@@ -23,14 +24,6 @@ import IconArrowLeft from "~icons/ph/arrow-left";
 
   let paginatedThemes = $derived(
     (author?.themes ?? []).slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE)
-  );
-
-  let authorActivity = $derived(
-    author?.themes.flatMap((theme) => theme.versions.flatMap((version) => version.date ? [{
-      date: version.date,
-      label: `${theme.name} · ${version.version}`,
-      href: `/themes/${theme.slug}/${encodeURIComponent(version.version)}`,
-    }] : [])) ?? []
   );
 
   let paginationStart = $derived((currentPage - 1) * ITEMS_PER_PAGE + 1);

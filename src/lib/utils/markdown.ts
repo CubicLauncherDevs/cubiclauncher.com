@@ -10,6 +10,7 @@ export interface MarkdownOptions {
 }
 
 const COMMIT_SHA = /(?<![0-9A-Za-z])([0-9a-f]{7,40})(?![0-9A-Za-z])/g;
+const COMMIT_REFERENCE = /(?<![0-9A-Za-z])([0-9a-f]{7,40})\s+\((https?:\/\/[^\s)]+)\)/g;
 const PULL_REQUEST = /(?<![0-9A-Za-z])PR\s+#(\d+)(?![0-9])/g;
 
 export function renderMarkdown(md: string, options: MarkdownOptions = {}): string {
@@ -269,15 +270,34 @@ function inlineMarkdown(text: string, commitBaseUrl?: string, pullRequestBaseUrl
 function linkReferences(html: string, commitBaseUrl?: string, pullRequestBaseUrl?: string): string {
   const commitBase = commitBaseUrl?.replace(/\/+$/, "");
   const pullBase = pullRequestBaseUrl?.replace(/\/+$/, "");
+  if (!commitBase && !pullBase) return html;
+
   const anchor = (href: string, label: string) =>
     `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-  // A tag with attributes carries inline text (links, strong, code...), so only bare tags are skipped.
-  return html.replace(/(<[^>]*>)|([^<]+)/g, (match, tag: string | undefined, text: string | undefined) => {
-    if (tag !== undefined && !/^<[A-Za-z]+\s/.test(tag)) return match;
-    if (text === undefined) return match;
-    let result = text;
+
+  const protectedBlocks: string[] = [];
+  const protect = (value: string) => `\x00REF${protectedBlocks.push(value) - 1}\x00`;
+  const restore = (value: string) =>
+    value.replace(/\x00REF(\d+)\x00/g, (_, index: string) => protectedBlocks[Number(index)]);
+
+  // Existing links and code spans already carry their own markup.
+  html = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>|<code\b[^>]*>[\s\S]*?<\/code>/g, protect);
+
+  if (commitBase) {
+    // Some releases arrive as "sha (https://.../commit/full-sha)" instead of just "sha".
+    html = html.replace(COMMIT_REFERENCE, (match, sha: string, url: string) => {
+      if (!url.startsWith(`${commitBase}/`) || !url.slice(commitBase.length + 1).startsWith(sha)) return match;
+      return protect(anchor(url, sha));
+    });
+  }
+
+  const linked = html.split(/(<[^>]*>|https?:\/\/[^\s<>"']+)/).map((part, index) => {
+    if (index % 2 === 1) return part;
+    let result = part;
     if (pullBase) result = result.replace(PULL_REQUEST, (_, number: string) => anchor(`${pullBase}/${number}`, `PR #${number}`));
     if (commitBase) result = result.replace(COMMIT_SHA, (sha) => anchor(`${commitBase}/${sha}`, sha));
     return result;
-  });
+  }).join("");
+
+  return restore(linked);
 }

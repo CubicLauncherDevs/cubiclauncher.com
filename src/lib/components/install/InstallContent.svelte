@@ -170,18 +170,19 @@
     <div class="mx-auto px-4 lg:px-6" style="max-width: var(--discord-max-width);">
       {#if loading}
         <InstallSkeleton />
-      {:else if error}
-        <InstallError
-          message={error}
-          onRetry={() => {
-            error = "";
-            loading = true;
-            setTimeout(() => window.location.reload(), 100);
-          }}
-        />
-        <InstallRequirements platformId={selectedOS} />
       {:else}
-        <ReleaseInfo {release} />
+        {#if error}
+          <InstallError
+            message={error}
+            onRetry={() => {
+              error = "";
+              loading = true;
+              setTimeout(() => window.location.reload(), 100);
+            }}
+          />
+        {:else}
+          <ReleaseInfo {release} />
+        {/if}
 
         <div class="mb-4">
           <OsTabs

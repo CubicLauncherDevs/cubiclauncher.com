@@ -14,22 +14,27 @@ export interface ThemeVersion {
 
 export type ThemeVerification = "none" | "verified" | "official";
 
-export interface Theme {
+export interface ThemeSummary {
   id: string;
-  hash?: string;
   slug: string;
   name: string;
   author: string;
   tags: string[];
-  dirPath: string;
   description?: string | null;
   verified?: boolean;
   /** Calculated locally from the author name; not persisted in themes.json */
   verification?: ThemeVerification;
-  versions: ThemeVersion[];
   latestVersion: string;
   previewUrl: string | null;
   date?: string | null;
+}
+
+export type ThemePreview = Pick<ThemeSummary, "id" | "slug" | "name" | "author" | "previewUrl" | "verified">;
+
+export interface Theme extends ThemeSummary {
+  hash?: string;
+  dirPath: string;
+  versions: ThemeVersion[];
   extends?: string | null;
   extendsTheme?: string | null;
 }
@@ -55,12 +60,12 @@ export interface AuthorEntry {
   name: string;
   slug: string;
   count: number;
-  themes: Theme[];
+  themes: ThemeSummary[];
 }
 
 export interface SearchIndex {
   byWord: Map<string, Set<string>>;
-  byId: Map<string, Theme>;
+  byId: Map<string, ThemeSummary>;
 }
 
 export interface ThemePackage {

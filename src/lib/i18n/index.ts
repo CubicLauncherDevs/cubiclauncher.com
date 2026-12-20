@@ -2,12 +2,6 @@ import { addMessages, init, json as svelteJson, locale as svelteLocale, t as sve
 import { browser } from '$app/environment';
 import type { Readable } from 'svelte/store';
 import es from './es.json';
-import en from './en.json';
-import fr from './fr.json';
-import de from './de.json';
-import ru from './ru.json';
-import uk from './uk.json';
-import ja from './ja.json';
 
 export const SUPPORTED_LOCALES = ['es', 'en', 'fr', 'de', 'ru', 'uk', 'ja'] as const;
 export type AppLocale = typeof SUPPORTED_LOCALES[number];
@@ -32,13 +26,39 @@ export function getDateLocale(localeCode: string | null | undefined): string {
 
 type MessageFormatter = (id: string | { id: string; locale?: string; format?: string; default?: string; values?: Record<string, string | number | boolean | Date | null | undefined> }, options?: { locale?: string; format?: string; default?: string; values?: Record<string, string | number | boolean | Date | null | undefined> }) => string;
 
+const localeLoaders: Record<Exclude<AppLocale, 'es'>, () => Promise<{ default: unknown }>> = {
+  en: () => import('./en.json'),
+  fr: () => import('./fr.json'),
+  de: () => import('./de.json'),
+  ru: () => import('./ru.json'),
+  uk: () => import('./uk.json'),
+  ja: () => import('./ja.json')
+};
+
+const loadedLocales = new Set<AppLocale>(['es']);
+const pendingLocales = new Map<AppLocale, Promise<void>>();
+
+function loadLocale(localeCode: AppLocale): Promise<void> {
+  if (loadedLocales.has(localeCode)) return Promise.resolve();
+
+  const pending = pendingLocales.get(localeCode);
+  if (pending) return pending;
+
+  const loader = localeLoaders[localeCode as Exclude<AppLocale, 'es'>];
+  const promise = loader()
+    .then(({ default: messages }) => {
+      addMessages(localeCode, messages as typeof es);
+      loadedLocales.add(localeCode);
+    })
+    .finally(() => {
+      pendingLocales.delete(localeCode);
+    });
+
+  pendingLocales.set(localeCode, promise);
+  return promise;
+}
+
 addMessages('es', es);
-addMessages('en', en);
-addMessages('fr', fr);
-addMessages('de', de);
-addMessages('ru', ru);
-addMessages('uk', uk);
-addMessages('ja', ja);
 
 function detectBrowserLocale(): AppLocale | null {
   if (!browser) return null;
@@ -71,20 +91,27 @@ function detectInitialLocale(): AppLocale {
   return 'es';
 }
 
+const initialLocale = detectInitialLocale();
+
 init({
   fallbackLocale: 'es',
-  initialLocale: detectInitialLocale(),
+  initialLocale,
   warnOnMissingMessages: true
 });
+
+if (browser && initialLocale !== 'es') {
+  void loadLocale(initialLocale);
+}
 
 export const t = svelteT as Readable<MessageFormatter>;
 /** Resolve a message holding an object (e.g. article texts) without the string formatter. */
 export const json = svelteJson as Readable<<T = unknown>(id: string, locale?: string) => T | undefined>;
 export { svelteLocale as currentLocale, svelteLocale as locale };
 
-export function setLocale(localeCode: string) {
+export async function setLocale(localeCode: string) {
   if (!isSupportedLocale(localeCode)) return;
 
+  await loadLocale(localeCode);
   svelteLocale.set(localeCode);
   if (browser) {
     localStorage.setItem('locale', localeCode);

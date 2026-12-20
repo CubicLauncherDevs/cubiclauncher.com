@@ -677,6 +677,7 @@
       "versions": "Versions",
       "status": "Statut",
       "notes": "Remarques"
-    }
+    },
+    "title": "Sécurité"
   }
 }

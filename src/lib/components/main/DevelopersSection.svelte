@@ -38,8 +38,12 @@
             <div class="flex items-center gap-1.5 mb-0.5">
               {#if dev.flag}
                 <img
-                  src="/flags/{dev.flag}.svg"
+                  src="/flags/{dev.flag}.webp"
                   alt="{dev.flag}"
+                  width="56"
+                  height="38"
+                  loading="lazy"
+                  decoding="async"
                   class="w-3.5 h-auto"
                 />
               {/if}

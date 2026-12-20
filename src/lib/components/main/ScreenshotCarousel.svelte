@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from "$app/paths";
   import { t } from "$lib/i18n";
   import IconCaretLeft from "~icons/ph/caret-left";
   import IconCaretRight from "~icons/ph/caret-right";
@@ -6,25 +7,32 @@
   import ThemeLightbox from "$lib/components/themes/ThemeLightbox.svelte";
 
   const screenshots = [
-    { key: "overview", src: "https://i.imghos.co/rrpARZRK.png", width: 1252, height: 704 },
-    { key: "instance", src: "https://i.imghos.co/xUcughdC.png", width: 1252, height: 704 },
-    { key: "instances", src: "https://i.imghos.co/WKkfioJm.png", width: 1252, height: 704 },
-    { key: "create", src: "https://i.imghos.co/amliolzL.png", width: 1252, height: 704 },
-    { key: "modpacks", src: "https://i.imghos.co/SiiyCRyM.png", width: 1252, height: 704 },
-    { key: "versions", src: "https://i.imghos.co/nUdnlnCY.png", width: 1252, height: 704 },
-    { key: "store", src: "https://i.imghos.co/-FqEJDCJ.png", width: 1252, height: 704 },
-    { key: "installed", src: "https://i.imghos.co/gzYGnwpV.png", width: 1252, height: 704 },
-    { key: "worlds", src: "https://i.imghos.co/RxjadIsv.png", width: 1252, height: 704 },
-    { key: "servers", src: "https://i.imghos.co/pnnGNdkW.png", width: 1252, height: 704 },
-    { key: "skins", src: "https://i.imghos.co/llbpUaqr.png", width: 1252, height: 704 },
-    { key: "profile", src: "https://i.imghos.co/zacZqNPs.png", width: 1252, height: 704 },
-    { key: "settings", src: "https://i.imghos.co/qKHkMsKo.png", width: 1252, height: 704 },
+    { key: "overview", src: `${base}/screenshots/overview.webp`, width: 1252, height: 704 },
+    { key: "instance", src: `${base}/screenshots/instance.webp`, width: 1252, height: 704 },
+    { key: "instances", src: `${base}/screenshots/instances.webp`, width: 1252, height: 704 },
+    { key: "create", src: `${base}/screenshots/create.webp`, width: 1252, height: 704 },
+    { key: "modpacks", src: `${base}/screenshots/modpacks.webp`, width: 1252, height: 704 },
+    { key: "versions", src: `${base}/screenshots/versions.webp`, width: 1252, height: 704 },
+    { key: "store", src: `${base}/screenshots/store.webp`, width: 1252, height: 704 },
+    { key: "installed", src: `${base}/screenshots/installed.webp`, width: 1252, height: 704 },
+    { key: "worlds", src: `${base}/screenshots/worlds.webp`, width: 1252, height: 704 },
+    { key: "servers", src: `${base}/screenshots/servers.webp`, width: 1252, height: 704 },
+    { key: "skins", src: `${base}/screenshots/skins.webp`, width: 1252, height: 704 },
+    { key: "profile", src: `${base}/screenshots/profile.webp`, width: 1252, height: 704 },
+    { key: "settings", src: `${base}/screenshots/settings.webp`, width: 1252, height: 704 },
   ];
 
   let current = $state(0);
   let lightboxOpen = $state(false);
   let indexList: HTMLOListElement;
   const selected = $derived(screenshots[current]);
+
+  $effect(() => {
+    const next = screenshots[(current + 1) % screenshots.length];
+    const img = new Image();
+    img.decoding = "async";
+    img.src = next.src;
+  });
 
   const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -75,19 +83,18 @@
           aria-label={$t('home.screenshots.open', { values: { name: $t(`home.screenshots.${selected.key}.title`) } })}
           aria-haspopup="dialog"
         >
-          {#each screenshots as screenshot, i}
+          {#key selected.key}
             <img
-              src={screenshot.src}
-              alt={$t(`home.screenshots.${screenshot.key}.alt`)}
-              width={screenshot.width}
-              height={screenshot.height}
+              src={selected.src}
+              alt={$t(`home.screenshots.${selected.key}.alt`)}
+              width={selected.width}
+              height={selected.height}
               loading="lazy"
               decoding="async"
               draggable="false"
-              aria-hidden={i !== current}
-              class="absolute inset-0 h-full w-full object-contain transition-opacity duration-200 motion-reduce:transition-none {i === current ? 'opacity-100' : 'opacity-0'}"
+              class="absolute inset-0 h-full w-full object-contain"
             />
-          {/each}
+          {/key}
         </button>
 
         <figcaption class="mt-3 flex items-start justify-between gap-4">

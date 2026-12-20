@@ -1,19 +1,19 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import { t } from "$lib/i18n";
-  import type { Theme } from "$lib/types/theme";
-  import { fetchAllThemes, getCachedThemes, setCachedThemes, getThemeVerification } from "$lib/utils/themes";
+  import type { ThemePreview } from "$lib/types/theme";
+  import { getThemeVerification } from "$lib/utils/theme-summary";
   import IconShuffle from "~icons/ph/shuffle";
   import IconImage from "~icons/ph/image";
   import VerifiedBadge from "$lib/components/themes/VerifiedBadge.svelte";
 
-  let themes = $state<Theme[]>([]);
-  let selected = $state<Theme[]>([]);
-  let loading = $state(true);
+  let { initialThemes = [] }: { initialThemes?: ThemePreview[] } = $props();
 
   const SHOW_COUNT = 3;
 
-  function shuffle(arr: Theme[]): Theme[] {
+  let selected = $state<ThemePreview[]>(initialThemes.slice(0, SHOW_COUNT));
+  let failedPreviews = $state<Set<string>>(new Set());
+
+  function shuffle(arr: ThemePreview[]): ThemePreview[] {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -23,33 +23,11 @@
   }
 
   function pickRandom() {
-    selected = shuffle(themes).slice(0, SHOW_COUNT);
+    selected = shuffle(initialThemes).slice(0, SHOW_COUNT);
   }
-
-  onMount(() => {
-    let mounted = true;
-    (async () => {
-      let data = await getCachedThemes();
-      if (!data) {
-        try {
-          data = await fetchAllThemes();
-          await setCachedThemes(data);
-        } catch {
-          if (mounted) loading = false;
-          return;
-        }
-      }
-      if (mounted) {
-        themes = data;
-        selected = shuffle(data).slice(0, SHOW_COUNT);
-        loading = false;
-      }
-    })();
-    return () => { mounted = false; };
-  });
 </script>
 
-{#if !loading && selected.length > 0}
+{#if selected.length > 0}
   <section class="py-10 bg-cl-base">
     <div class="mx-auto px-4 lg:px-6" style="max-width: var(--discord-max-width);">
       <div class="flex items-center justify-between mb-4">
@@ -85,12 +63,17 @@
             class="group flex gap-3 p-2.5 rounded border border-cl-border bg-cl-surface hover:border-cl-border-hover hover:bg-cl-elevated transition-colors transform-gpu"
           >
             <div class="relative w-20 h-12 shrink-0 rounded bg-cl-elevated overflow-hidden">
-              {#if theme.previewUrl}
+              {#if theme.previewUrl && !failedPreviews.has(theme.id)}
                 <img
                   src={theme.previewUrl}
                   alt={theme.name}
+                  width="320"
+                  height="192"
                   class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                   loading="lazy"
+                  decoding="async"
+                  fetchpriority="low"
+                  onerror={() => { failedPreviews = new Set(failedPreviews).add(theme.id); }}
                 />
               {:else}
                 <div class="w-full h-full flex items-center justify-center text-cl-dim">

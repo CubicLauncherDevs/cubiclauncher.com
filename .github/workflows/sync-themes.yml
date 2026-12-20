@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/lib/data/themes.json src/lib/data/packages.json static/sitemap.xml
+          git add src/lib/data/themes.json src/lib/data/themes-index.json src/lib/data/packages.json static/sitemap.xml
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

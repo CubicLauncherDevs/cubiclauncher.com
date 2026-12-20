@@ -27,8 +27,8 @@
     isOpen = false;
   }
 
-  function select(code: string) {
-    setLocale(code);
+  async function select(code: string) {
+    await setLocale(code);
     close();
   }
 

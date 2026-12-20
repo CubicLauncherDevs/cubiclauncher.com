@@ -75,6 +75,21 @@ export function patchThemeUrls(theme) {
   };
 }
 
+export function toThemeSummary(theme) {
+  return {
+    id: theme.id,
+    slug: theme.slug,
+    name: theme.name,
+    author: theme.author,
+    tags: theme.tags ?? [],
+    description: theme.description ?? null,
+    verified: theme.verified,
+    latestVersion: theme.latestVersion,
+    previewUrl: theme.previewUrl ?? null,
+    date: theme.date ?? null,
+  };
+}
+
 function buildAuthorIndex(themes) {
   const authors = new Map();
   for (const theme of themes) {
@@ -169,7 +184,9 @@ async function main() {
   const rawThemes = await fetchJson(THEMES_URL);
   const themes = rawThemes.map(patchThemeUrls);
   writeFileSync(join(DATA_DIR, 'themes.json'), JSON.stringify(themes, null, 2));
-  console.log(`Saved ${themes.length} themes.`);
+  const themeSummaries = themes.map(toThemeSummary);
+  writeFileSync(join(DATA_DIR, 'themes-index.json'), JSON.stringify(themeSummaries, null, 2));
+  console.log(`Saved ${themes.length} themes and ${themeSummaries.length} theme summaries.`);
 
   console.log('Fetching packages.json...');
   const packages = await fetchJson(PACKAGES_URL);

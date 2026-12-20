@@ -3,12 +3,13 @@
   import { page } from "$app/stores";
   import { goto, pushState } from "$app/navigation";
   import { t } from "$lib/i18n";
-  import type { Theme, ThemePackage } from "$lib/types/theme";
+  import type { ThemeSummary, ThemePackage } from "$lib/types/theme";
   import {
     fetchAllThemes,
     getCachedThemes,
     setCachedThemes,
     getThemeVerification,
+    toThemeSummaries,
   } from "$lib/utils/themes";
   import {
     fetchAllPackages,
@@ -48,11 +49,11 @@
     initialThemes,
     initialPackages,
   }: {
-    initialThemes?: Theme[];
+    initialThemes?: ThemeSummary[];
     initialPackages?: ThemePackage[];
   } = $props();
 
-  let themes = $state<Theme[]>(initialThemes ?? []);
+  let themes = $state<ThemeSummary[]>(initialThemes ?? []);
   let packages = $state<ThemePackage[]>(initialPackages ?? []);
   let loading = $state(!initialThemes);
   let packagesLoading = $state(!initialPackages);
@@ -260,14 +261,14 @@
     }
     const cachedThemes = await getCachedThemes();
     if (cachedThemes && mounted) {
-      themes = cachedThemes;
+      themes = toThemeSummaries(cachedThemes);
       hasCached = true;
       loading = false;
     }
     try {
       const freshThemes = await fetchAllThemes();
       if (mounted) {
-        themes = freshThemes;
+        themes = toThemeSummaries(freshThemes);
         await setCachedThemes(freshThemes);
       }
     } catch (e) {
@@ -492,7 +493,7 @@
             <!-- Search suggestions dropdown -->
             {#if searchFocused && activeTab === "themes"}
               <div class="absolute top-full left-0 right-0 mt-1 z-30 bg-cl-surface border border-cl-border rounded shadow-lg shadow-black/20 overflow-hidden">
-                {#snippet suggestionRow(theme: Theme)}
+                {#snippet suggestionRow(theme: ThemeSummary)}
                   <a
                     href="/themes/{theme.id}"
                     onclick={(e) => { e.preventDefault(); selectSearchSuggestion(theme.id); }}
@@ -714,7 +715,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {#each paginatedItems as item, i (item.id)}
                   <div class="card-enter relative hover:z-10 focus-within:z-10" style="animation-delay: {i * 40}ms">
-                    <ThemeCard theme={item as Theme} />
+                    <ThemeCard theme={item as ThemeSummary} />
                   </div>
                 {/each}
               </div>
@@ -722,7 +723,7 @@
               <div class="flex flex-col gap-1.5">
                 {#each paginatedItems as item, i (item.id)}
                   <div class="card-enter relative hover:z-10 focus-within:z-10" style="animation-delay: {i * 30}ms">
-                    <ThemeListRow theme={item as Theme} />
+                    <ThemeListRow theme={item as ThemeSummary} />
                   </div>
                 {/each}
               </div>

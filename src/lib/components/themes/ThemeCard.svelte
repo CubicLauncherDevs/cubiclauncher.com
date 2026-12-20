@@ -1,12 +1,13 @@
 <script lang="ts">
-  import type { Theme } from "$lib/types/theme";
-  import { getThemeVerification } from "$lib/utils/themes";
+  import type { ThemeSummary } from "$lib/types/theme";
+  import { getThemeVerification } from "$lib/utils/theme-summary";
   import IconImage from "~icons/ph/image";
   import VerifiedBadge from "./VerifiedBadge.svelte";
 
-  let { theme }: { theme: Theme } = $props();
+  let { theme }: { theme: ThemeSummary } = $props();
 
   let imgLoaded = $state(false);
+  let imgFailed = $state(false);
 </script>
 
 <div class="group flex flex-col bg-cl-surface border border-cl-border rounded hover:border-cl-border-hover hover:bg-cl-elevated transition-colors h-full cursor-pointer">
@@ -14,7 +15,7 @@
     href="/themes/{theme.id}"
     class="block aspect-video bg-cl-elevated relative rounded-t overflow-hidden"
   >
-    {#if theme.previewUrl}
+    {#if theme.previewUrl && !imgFailed}
       <img
         src={theme.previewUrl}
         alt={theme.name}
@@ -25,6 +26,7 @@
         fetchpriority="low"
         class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 {imgLoaded ? 'opacity-100' : 'opacity-0'}"
         onload={() => (imgLoaded = true)}
+        onerror={() => (imgFailed = true)}
       />
     {:else}
       <div class="w-full h-full flex items-center justify-center text-cl-dim">

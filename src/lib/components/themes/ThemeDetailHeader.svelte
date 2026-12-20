@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t, locale, getDateLocale } from "$lib/i18n";
   import type { Theme, ThemeVersion } from "$lib/types/theme";
-  import { getThemeVerification } from "$lib/utils/themes";
+  import { getThemeVerification } from "$lib/utils/theme-summary";
   import type { ThemeInheritance as ThemeInheritanceInfo } from "$lib/utils/theme-inheritance";
   import { slugify, compareVersionsDesc } from "$lib/utils/theme-search";
   import DownloadThemeButton from "./DownloadThemeButton.svelte";

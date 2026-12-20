@@ -1,6 +1,8 @@
 <script lang="ts">
   import { t } from "$lib/i18n";
   import HomeContent from "$lib/components/main/HomeContent.svelte";
+
+  let { data } = $props();
 </script>
 
 <svelte:head>
@@ -11,4 +13,4 @@
   />
 </svelte:head>
 
-<HomeContent />
+<HomeContent featuredThemes={data.featuredThemes} />

@@ -14,6 +14,9 @@
   import ScreenshotCarousel from "./ScreenshotCarousel.svelte";
   import QuickStart from "./QuickStart.svelte";
   import RandomThemes from "./RandomThemes.svelte";
+  import type { ThemePreview } from "$lib/types/theme";
+
+  let { featuredThemes = [] }: { featuredThemes?: ThemePreview[] } = $props();
 
   const features = [
     {
@@ -104,7 +107,7 @@
 
   <QuickStart />
 
-  <RandomThemes />
+  <RandomThemes initialThemes={featuredThemes} />
 
   <!-- Community Section -->
   <section class="py-10 bg-cl-base border-t border-cl-border">

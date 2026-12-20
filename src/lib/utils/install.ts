@@ -76,22 +76,24 @@ const externalDownloads: Partial<Record<PlatformId, Download[]>> = {
   macos: externalMacosDownloads,
 };
 
+const RELEASES_LATEST_URL = "https://github.com/CubicLauncherDevs/CubicLauncher/releases/latest";
+
 export const fallbackDownloads: Record<PlatformId, Download[]> = {
   windows: [
-    { label: "x64-setup.exe", url: "#", os: "windows" },
-    { label: ".msi", url: "#", os: "windows" },
+    { label: "x64-setup.exe", url: RELEASES_LATEST_URL, os: "windows" },
+    { label: ".msi", url: RELEASES_LATEST_URL, os: "windows" },
   ],
   macos: [
-    { label: ".dmg", url: "#", os: "macos" },
-    { label: "x64.dmg", url: "#", os: "macos" },
-    { label: ".app.tar.gz", url: "#", os: "macos" },
-    { label: "x64.app.tar.gz", url: "#", os: "macos" },
+    { label: ".dmg", url: RELEASES_LATEST_URL, os: "macos" },
+    { label: "x64.dmg", url: RELEASES_LATEST_URL, os: "macos" },
+    { label: ".app.tar.gz", url: RELEASES_LATEST_URL, os: "macos" },
+    { label: "x64.app.tar.gz", url: RELEASES_LATEST_URL, os: "macos" },
     ...externalMacosDownloads,
   ],
   linux: [
-    { label: ".deb", url: "#", os: "linux" },
-    { label: ".appimage", url: "#", os: "linux" },
-    { label: "x86_64.rpm", url: "#", os: "linux" },
+    { label: ".deb", url: RELEASES_LATEST_URL, os: "linux" },
+    { label: ".appimage", url: RELEASES_LATEST_URL, os: "linux" },
+    { label: "x86_64.rpm", url: RELEASES_LATEST_URL, os: "linux" },
     ...externalLinuxDownloads,
   ],
 };
@@ -191,26 +193,47 @@ export function parseReleaseAssets(assets: any[]): {
   return { downloads: sortDownloads(merged), totals };
 }
 
-export async function fetchLatestRelease(signal?: AbortSignal): Promise<ReleaseInfo> {
-  const res = await fetch(
-    "https://api.github.com/repos/CubicLauncherDevs/CubicLauncher/releases/latest",
-    { signal }
-  );
+export async function fetchLatestRelease(signal?: AbortSignal, timeoutMs = 10000): Promise<ReleaseInfo> {
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  const onAbort = () => controller.abort();
 
-  if (!res.ok) throw new Error(`GitHub respondió con ${res.status}`);
-  const data = await res.json();
-
-  if (!data || !Array.isArray(data.assets)) {
-    throw new Error("No se pudieron obtener los assets");
+  if (signal) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener("abort", onAbort, { once: true });
   }
 
-  const { downloads, totals } = parseReleaseAssets(data.assets);
+  try {
+    const res = await fetch(
+      "https://api.github.com/repos/CubicLauncherDevs/CubicLauncher/releases/latest",
+      { signal: controller.signal }
+    );
 
-  return {
-    tag: data.tag_name ?? "",
-    publishedAt: data.published_at ?? "",
-    htmlUrl: data.html_url ?? "",
-    downloads,
-    totals,
-  };
+    if (!res.ok) throw new Error(`GitHub respondió con ${res.status}`);
+    const data = await res.json();
+
+    if (!data || !Array.isArray(data.assets)) {
+      throw new Error("No se pudieron obtener los assets");
+    }
+
+    const { downloads, totals } = parseReleaseAssets(data.assets);
+
+    return {
+      tag: data.tag_name ?? "",
+      publishedAt: data.published_at ?? "",
+      htmlUrl: data.html_url ?? "",
+      downloads,
+      totals,
+    };
+  } catch (error) {
+    if (timedOut) throw new Error("Tiempo de espera agotado al consultar GitHub");
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", onAbort);
+  }
 }
