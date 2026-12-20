@@ -64,7 +64,7 @@
     <div class="flex min-w-0 flex-col p-5 sm:p-6">
       <p class="mb-3 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-cl-dim"><IconPalette class="size-3.5" />CubicLauncher Theme</p>
       <div class="flex items-start gap-2">
-        <h1 class="min-w-0 break-words text-2xl font-semibold tracking-tight sm:text-3xl">{theme.name}</h1>
+        <h1 class="min-w-0 break-words text-2xl font-medium tracking-tight sm:text-3xl">{theme.name}</h1>
         {#if getThemeVerification(theme) !== 'none'}<VerifiedBadge size="md" level={getThemeVerification(theme)} />{/if}
       </div>
       <p class="mt-2 text-xs text-cl-dim">{$t('themeDetail.by')} <a href={authorUrl} class="text-cl-text underline-offset-4 hover:underline">{theme.author}</a></p>

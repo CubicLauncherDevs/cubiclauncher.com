@@ -85,7 +85,7 @@
         <div class="lg:col-span-8">
           <!-- Header -->
           <div class="mb-4">
-            <h1 class="text-lg sm:text-xl font-semibold text-cl-text mb-1">
+            <h1 class="text-lg sm:text-xl font-medium text-cl-text mb-1">
               {resolved.name}
             </h1>
             <p class="text-xs text-cl-muted">
@@ -133,7 +133,7 @@
           <!-- Included themes -->
           {#if resolved.resolvedThemes.length > 0}
             <div class="border-t border-cl-border pt-4">
-              <h2 class="text-sm font-semibold mb-3">
+              <h2 class="text-sm font-medium mb-3">
                 {$t('packageDetail.includedThemes')}
               </h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">

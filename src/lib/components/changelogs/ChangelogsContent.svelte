@@ -61,7 +61,7 @@
   <div class="mx-auto px-4 lg:px-6" style="max-width: var(--discord-max-width);">
     <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 class="text-lg font-semibold text-cl-text sm:text-xl">{$t('changelogs.title')}</h1>
+        <h1 class="text-lg font-medium text-cl-text sm:text-xl">{$t('changelogs.title')}</h1>
         <p class="mt-1 max-w-lg text-xs text-cl-muted">{$t('changelogs.subtitle')}</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">

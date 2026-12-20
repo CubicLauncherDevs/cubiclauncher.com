@@ -33,7 +33,7 @@
       {/if}
       <time datetime={article.publishedAt} class="text-cl-dim">{date}</time>
     </div>
-    <h1 class="text-2xl font-semibold tracking-tight text-cl-text sm:text-3xl [overflow-wrap:anywhere]">{text.title}</h1>
+    <h1 class="text-2xl font-medium tracking-tight text-cl-text sm:text-3xl [overflow-wrap:anywhere]">{text.title}</h1>
     <p class="mt-3 text-sm leading-relaxed text-cl-muted">{text.summary}</p>
   </header>
 

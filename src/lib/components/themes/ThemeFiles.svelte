@@ -12,7 +12,7 @@
 
 <div>
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-    <div><h2 class="text-sm font-semibold">{$t('themeDetail.files')} <span class="text-cl-dim">· {version.version}</span></h2><p class="mt-1 text-xs text-cl-dim">{$t('themeDetail.filesHint')}</p></div>
+    <div><h2 class="text-sm font-medium">{$t('themeDetail.files')} <span class="text-cl-dim">· {version.version}</span></h2><p class="mt-1 text-xs text-cl-dim">{$t('themeDetail.filesHint')}</p></div>
     <label class="flex w-full items-center gap-2 rounded-md border border-cl-border bg-cl-base px-3 py-2 sm:w-56"><IconMagnifyingGlass class="size-3.5 shrink-0 text-cl-dim" /><input type="search" bind:value={query} aria-label={$t('themeDetail.searchFiles')} placeholder={$t('themeDetail.searchFiles')} class="min-w-0 w-full bg-transparent text-xs text-cl-text outline-none" /></label>
   </div>
   <ul class="max-h-[480px] overflow-y-auto divide-y divide-cl-border rounded-md border border-cl-border">

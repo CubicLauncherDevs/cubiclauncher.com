@@ -23,7 +23,7 @@
       {/if}
       <time datetime={article.publishedAt} class="ml-auto text-cl-dim">{date}</time>
     </div>
-    <h2 class="mt-3 text-base font-semibold text-cl-text [overflow-wrap:anywhere]">{text.title}</h2>
+    <h2 class="mt-3 text-base font-medium text-cl-text [overflow-wrap:anywhere]">{text.title}</h2>
     <p class="mt-2 text-xs leading-relaxed text-cl-muted [overflow-wrap:anywhere]">{text.summary}</p>
     <span class="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-cl-muted transition-colors group-hover:text-cl-text">
       {$t('security.readArticle')}

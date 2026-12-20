@@ -31,7 +31,7 @@
   <section class="py-10 bg-cl-base">
     <div class="mx-auto px-4 lg:px-6" style="max-width: var(--discord-max-width);">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold text-cl-text">
+        <h2 class="text-lg font-medium text-cl-text">
           {$t("home.featuredThemes")}
         </h2>
         <div class="flex items-center gap-2">
@@ -83,7 +83,7 @@
             </div>
             <div class="min-w-0 flex-1 flex flex-col justify-center">
               <div class="flex items-center gap-1.5 mb-0.5">
-                <h3 class="text-xs font-semibold text-cl-text group-hover:text-cl-muted transition-colors truncate">
+                <h3 class="text-xs font-medium text-cl-text group-hover:text-cl-muted transition-colors truncate">
                   {theme.name}
                 </h3>
                 {#if verification !== "none"}

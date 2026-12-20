@@ -33,7 +33,7 @@
     <div class="mx-auto max-w-3xl">
       <header class="mb-6">
         <div class="flex flex-wrap items-center gap-2">
-          <h1 class="text-lg font-semibold text-cl-text sm:text-xl">{$t("security.title")}</h1>
+          <h1 class="text-lg font-medium text-cl-text sm:text-xl">{$t("security.title")}</h1>
           <span
             class="inline-flex items-center gap-1 rounded border border-cl-border bg-cl-elevated px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-cl-muted"
           >

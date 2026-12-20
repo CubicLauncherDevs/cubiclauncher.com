@@ -23,7 +23,7 @@
   <section>
     <div class="mb-2 flex min-w-0 items-center gap-2">
       <span class="w-1 h-1 rounded-full bg-cl-dim"></span>
-      <h3 class="min-w-0 text-xs font-semibold text-cl-text">
+      <h3 class="min-w-0 text-xs font-medium text-cl-text">
         {$t("install.downloadsFor", {
           values: { os: $t(platformNameKey) },
         })}

@@ -49,7 +49,7 @@
           <p class="mb-2 text-xs font-medium uppercase tracking-wider text-amber-400">
             VirusTotal · Falsos positivos
           </p>
-          <h1 class="text-2xl font-semibold tracking-tight text-cl-text sm:text-3xl">
+          <h1 class="text-2xl font-medium tracking-tight text-cl-text sm:text-3xl">
             {$t("install.virusTotalWarning.pageTitle")}
           </h1>
           <p class="mt-3 text-sm leading-relaxed text-cl-muted">
@@ -59,21 +59,21 @@
 
         <div class="space-y-7 text-sm leading-relaxed text-cl-muted">
           <section>
-            <h2 class="mb-2 text-base font-semibold text-cl-text">
+            <h2 class="mb-2 text-base font-medium text-cl-text">
               {$t("install.virusTotalWarning.whatTitle")}
             </h2>
             <p>{$t("install.virusTotalWarning.whatText")}</p>
           </section>
 
           <section>
-            <h2 class="mb-2 text-base font-semibold text-cl-text">
+            <h2 class="mb-2 text-base font-medium text-cl-text">
               {$t("install.virusTotalWarning.whyTitle")}
             </h2>
             <p>{$t("install.virusTotalWarning.whyText")}</p>
           </section>
 
           <section class="rounded border border-cl-border bg-cl-surface p-4">
-            <h2 class="mb-2 text-base font-semibold text-cl-text">
+            <h2 class="mb-2 text-base font-medium text-cl-text">
               {$t("install.virusTotalWarning.sourcesTitle")}
             </h2>
             <p>{$t("install.virusTotalWarning.sourcesText")}</p>
@@ -98,7 +98,7 @@
           </section>
 
           <section>
-            <h2 class="mb-2 text-base font-semibold text-cl-text">
+            <h2 class="mb-2 text-base font-medium text-cl-text">
               {$t("install.virusTotalWarning.whatToDoTitle")}
             </h2>
             <ol class="list-decimal space-y-2 pl-5 marker:text-cl-text">
@@ -109,7 +109,7 @@
           </section>
 
           <section>
-            <h2 class="mb-2 text-base font-semibold text-cl-text">
+            <h2 class="mb-2 text-base font-medium text-cl-text">
               {$t("install.virusTotalWarning.openSourceTitle")}
             </h2>
             <p>{$t("install.virusTotalWarning.openSourceText")}</p>

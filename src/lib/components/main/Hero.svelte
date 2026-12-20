@@ -46,7 +46,7 @@
         {/if}
       </span>
       <h1
-        class="text-[28px] sm:text-[34px] lg:text-[40px] font-semibold leading-[1.15] text-cl-text"
+        class="text-[28px] sm:text-[34px] lg:text-[40px] font-medium leading-[1.15] text-cl-text"
       >
         {$t("hero.title")}
       </h1>

@@ -7,7 +7,7 @@
 <section class="py-10 bg-cl-surface border-y border-cl-border">
   <div class="mx-auto px-4 lg:px-6" style="max-width: var(--discord-max-width);">
     <div class="mb-6">
-      <h2 class="text-lg font-semibold text-cl-text mb-1">
+      <h2 class="text-lg font-medium text-cl-text mb-1">
         {$t('developers.title')}
       </h2>
       <p class="text-xs text-cl-muted max-w-xl">
@@ -47,7 +47,7 @@
                   class="w-3.5 h-auto"
                 />
               {/if}
-              <h3 class="text-xs font-semibold truncate text-cl-text">
+              <h3 class="text-xs font-medium truncate text-cl-text">
                 {dev.name}
               </h3>
             </div>
@@ -59,7 +59,7 @@
     </div>
 
     <div class="mb-3">
-      <h3 class="text-xs font-semibold uppercase tracking-wide text-cl-muted">
+      <h3 class="text-xs font-medium uppercase tracking-wide text-cl-muted">
         {$t('developers.contributorsTitle')}
       </h3>
     </div>
@@ -100,7 +100,7 @@
     {#if donors.length > 0}
       <div class="mt-8 pt-6 border-t border-cl-border">
         <div class="mb-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wide text-cl-muted">
+          <h3 class="text-xs font-medium uppercase tracking-wide text-cl-muted">
             {$t('developers.donorsTitle')}
           </h3>
           <p class="text-[11px] text-cl-dim mt-1">

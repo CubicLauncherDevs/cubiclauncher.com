@@ -90,7 +90,7 @@
           <IconApple class="h-4 w-4 text-cl-muted" />
         </div>
         <div class="min-w-0">
-          <h2 id="homebrew-modal-title" class="text-sm font-semibold text-cl-text">
+          <h2 id="homebrew-modal-title" class="text-sm font-medium text-cl-text">
             {$t("install.homebrew.title")}
           </h2>
           <p class="text-xs text-cl-muted">{$t("install.homebrew.subtitle")}</p>

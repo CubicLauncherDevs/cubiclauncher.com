@@ -29,7 +29,7 @@
       <span class="text-cl-dim" aria-hidden="true">·</span>
       <time datetime={release.publishedAt} class="text-cl-muted">{date}</time>
     </div>
-    <h2 class="mt-2 text-base font-semibold text-cl-text sm:text-lg [overflow-wrap:anywhere]">{release.name}</h2>
+    <h2 class="mt-2 text-base font-medium text-cl-text sm:text-lg [overflow-wrap:anywhere]">{release.name}</h2>
   </header>
 
   <div class="p-4 sm:p-5">

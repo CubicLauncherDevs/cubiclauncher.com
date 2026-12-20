@@ -61,7 +61,7 @@
   <div class="mx-auto px-4 lg:px-6" style="max-width: var(--discord-max-width);">
     <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h2 id="screenshots-title" class="mb-1 text-lg font-semibold text-cl-text sm:text-xl">
+        <h2 id="screenshots-title" class="mb-1 text-lg font-medium text-cl-text sm:text-xl">
           {$t('home.screenshots.title')}
         </h2>
         <p class="max-w-xl text-xs text-cl-muted">
@@ -99,7 +99,7 @@
 
         <figcaption class="mt-3 flex items-start justify-between gap-4">
           <div class="min-w-0" aria-live="polite" aria-atomic="true">
-            <h3 class="text-xs font-semibold text-cl-text">
+            <h3 class="text-xs font-medium text-cl-text">
               {$t(`home.screenshots.${selected.key}.title`)}
             </h3>
             <p class="mt-1 max-w-xl text-[11px] leading-relaxed text-cl-muted">

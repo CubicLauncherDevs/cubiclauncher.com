@@ -164,7 +164,7 @@
           </nav>
           <div class="min-h-[200px] p-4 sm:p-5">
             {#if activeTab === 'description'}
-              <h2 class="mb-4 text-sm font-semibold">{$t('themeDetail.aboutTheme')}</h2>
+              <h2 class="mb-4 text-sm font-medium">{$t('themeDetail.aboutTheme')}</h2>
               {#if descriptionHtml}
                 <div class="prose max-w-none break-words text-sm text-cl-muted [&_img]:max-w-full [&_a]:text-cl-link [&_a]:underline">{@html descriptionHtml}</div>
               {:else}
@@ -172,7 +172,7 @@
               {/if}
               {#if currentVer}
                 <div class="mt-6 border-t border-cl-border pt-5">
-                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2"><h3 class="text-xs font-semibold">{$t('themeDetail.changelog')} · {currentVer.version}</h3><a href={`/themes/${theme.slug}/${encodeURIComponent(currentVer.version)}`} class="inline-flex items-center gap-1 text-[11px] text-cl-dim hover:text-cl-text">{$t('themeDetail.versionDetails')}<IconArrowRight class="size-3" /></a></div>
+                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2"><h3 class="text-xs font-medium">{$t('themeDetail.changelog')} · {currentVer.version}</h3><a href={`/themes/${theme.slug}/${encodeURIComponent(currentVer.version)}`} class="inline-flex items-center gap-1 text-[11px] text-cl-dim hover:text-cl-text">{$t('themeDetail.versionDetails')}<IconArrowRight class="size-3" /></a></div>
                   {#if changelogHtml}<div class="prose max-w-none break-words text-xs text-cl-muted">{@html changelogHtml}</div>{:else}<p class="text-xs text-cl-dim">{$t('themeDetail.noChangelog')}</p>{/if}
                 </div>
               {/if}
@@ -188,7 +188,7 @@
 
       <aside class="space-y-4">
         <section class="rounded-lg border border-cl-border bg-cl-surface p-5">
-          <h2 class="flex items-center gap-2 text-sm font-semibold"><IconDownload class="size-4 text-cl-dim" />{$t('themeDetail.installTitle')}</h2>
+          <h2 class="flex items-center gap-2 text-sm font-medium"><IconDownload class="size-4 text-cl-dim" />{$t('themeDetail.installTitle')}</h2>
           <ol class="mt-4 space-y-4">
             {#each ['installDownload', 'installImport', 'installApply'] as step, index}
               <li class="flex items-start gap-3 text-xs leading-relaxed text-cl-muted"><span class="flex size-5 shrink-0 items-center justify-center rounded-full border border-cl-border bg-cl-base text-[10px] font-medium text-cl-text">{index + 1}</span><span>{$t(`themeDetail.${step}`)}</span></li>
@@ -197,7 +197,7 @@
           <a href="/install" class="mt-5 inline-flex items-center gap-1 text-[11px] text-cl-dim hover:text-cl-text">{$t('themeDetail.getLauncher')}<IconArrowRight class="size-3" /></a>
         </section>
         <section class="rounded-lg border border-cl-border bg-cl-surface p-5">
-          <h2 class="text-sm font-semibold">{$t('themeDetail.information')}</h2>
+          <h2 class="text-sm font-medium">{$t('themeDetail.information')}</h2>
           <dl class="mt-4 space-y-4 text-xs">
             <div><dt class="text-cl-dim">{$t('themeDetail.author')}</dt><dd class="mt-1"><a href={authorUrl} class="hover:underline">{theme.author}</a></dd></div>
             {#if theme.date && !Number.isNaN(Date.parse(theme.date))}<div><dt class="text-cl-dim">{$t('themeDetail.publishedOn')}</dt><dd class="mt-1">{new Date(theme.date).toLocaleDateString(getDateLocale($locale), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</dd></div>{/if}

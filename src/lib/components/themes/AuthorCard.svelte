@@ -24,7 +24,7 @@
       {/if}
     </div>
     <div class="min-w-0 flex-1">
-      <h3 class="text-xs font-semibold text-cl-text truncate group-hover:text-cl-muted transition-colors">{author.name}</h3>
+      <h3 class="text-xs font-medium text-cl-text truncate group-hover:text-cl-muted transition-colors">{author.name}</h3>
       <p class="text-[11px] text-cl-muted truncate">
         {$t('themes.authorThemeCount', { values: { count: author.count } })}
       </p>

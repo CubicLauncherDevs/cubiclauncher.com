@@ -31,7 +31,7 @@
       ← {$t("install.cachix.back")}
     </a>
 
-    <article class="space-y-6 leading-relaxed [&_h1]:mb-3 [&_h1]:text-2xl [&_h1]:font-semibold [&_h1]:text-cl-text [&_h2]:mb-2 [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-cl-text [&_h3]:mb-2 [&_h3]:mt-5 [&_h3]:font-medium [&_h3]:text-cl-text [&_p]:my-2 [&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:border [&_pre]:border-cl-border [&_pre]:bg-cl-surface [&_pre]:p-3 [&_pre]:text-sm [&_code]:text-cl-text [&_li]:my-1 [&_ul]:list-disc [&_ul]:pl-6">
+    <article class="space-y-6 leading-relaxed [&_h1]:mb-3 [&_h1]:text-2xl [&_h1]:font-medium [&_h1]:text-cl-text [&_h2]:mb-2 [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-medium [&_h2]:text-cl-text [&_h3]:mb-2 [&_h3]:mt-5 [&_h3]:font-medium [&_h3]:text-cl-text [&_p]:my-2 [&_pre]:my-3 [&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:border [&_pre]:border-cl-border [&_pre]:bg-cl-surface [&_pre]:p-3 [&_pre]:text-sm [&_code]:text-cl-text [&_li]:my-1 [&_ul]:list-disc [&_ul]:pl-6">
 # {$t(keys.title)}
 
 {$t(keys.intro)}

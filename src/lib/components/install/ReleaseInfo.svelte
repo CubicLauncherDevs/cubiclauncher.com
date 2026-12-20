@@ -31,7 +31,7 @@
         <span class="shrink-0 rounded border border-cl-border bg-cl-base px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-cl-muted">
           {$t("install.latestVersion")}
         </span>
-        <h2 class="min-w-0 text-sm font-semibold text-cl-text [overflow-wrap:anywhere] sm:text-base">
+        <h2 class="min-w-0 text-sm font-medium text-cl-text [overflow-wrap:anywhere] sm:text-base">
           {release.tag}
         </h2>
       </div>

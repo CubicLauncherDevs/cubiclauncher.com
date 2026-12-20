@@ -61,7 +61,7 @@
 <section class="activity mb-5 min-w-0 rounded-lg border border-cl-border bg-cl-surface p-4 sm:p-5" aria-labelledby={`${id}-title`}>
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div>
-      <h2 id={`${id}-title`} class="flex items-center gap-2 text-sm font-semibold"><IconPulse class="size-4 text-cl-dim" />{title}</h2>
+      <h2 id={`${id}-title`} class="flex items-center gap-2 text-sm font-medium"><IconPulse class="size-4 text-cl-dim" />{title}</h2>
       <p class="mt-1 text-xs text-cl-dim">{$t('themeDetail.activitySubtitle')}</p>
     </div>
     <label class="flex items-center gap-2 text-xs text-cl-dim">

@@ -60,7 +60,7 @@
         <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-cl-border bg-cl-base">
           <IconGitBranch class="h-4 w-4 text-cl-muted" />
         </div>
-        <h2 id="inheritance-modal-title" class="text-sm font-semibold text-cl-text">
+        <h2 id="inheritance-modal-title" class="text-sm font-medium text-cl-text">
           {$t("inheritanceDownload.title")}
         </h2>
       </div>

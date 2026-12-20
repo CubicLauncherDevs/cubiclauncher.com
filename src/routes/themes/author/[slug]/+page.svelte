@@ -73,7 +73,7 @@ import IconArrowLeft from "~icons/ph/arrow-left";
     {#if author}
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <h1 class="text-lg sm:text-xl font-semibold text-cl-text mb-0.5">
+          <h1 class="text-lg sm:text-xl font-medium text-cl-text mb-0.5">
             {author.name}
           </h1>
           <p class="text-xs text-cl-muted">

@@ -70,7 +70,7 @@
     <div class="space-y-6">
       {#each sections as section}
         <section>
-          <h2 class="mb-2 text-base font-semibold text-cl-text">{section.heading}</h2>
+          <h2 class="mb-2 text-base font-medium text-cl-text">{section.heading}</h2>
           <div class="security-article prose min-w-0 text-sm [overflow-wrap:anywhere]">
             {@html renderMarkdown(section.markdown)}
           </div>
@@ -81,7 +81,7 @@
 
   <div class="grid gap-4 sm:grid-cols-2">
     <section class="rounded-lg border border-cl-border bg-cl-surface p-4">
-      <h2 class="mb-2 flex items-center gap-1.5 text-sm font-semibold text-cl-text">
+      <h2 class="mb-2 flex items-center gap-1.5 text-sm font-medium text-cl-text">
         <IconCheck class="h-4 w-4 text-emerald-400" />
         {body.mitigationTitle}
       </h2>
@@ -90,7 +90,7 @@
       </div>
     </section>
     <section class="rounded-lg border border-cl-border bg-cl-surface p-4">
-      <h2 class="mb-2 flex items-center gap-1.5 text-sm font-semibold text-cl-text">
+      <h2 class="mb-2 flex items-center gap-1.5 text-sm font-medium text-cl-text">
         <IconX class="h-4 w-4 text-red-400" />
         {body.riskTitle}
       </h2>
@@ -102,7 +102,7 @@
 
   {#if body.caveat}
     <aside class="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4">
-      <h2 class="mb-1.5 text-sm font-semibold text-cl-text">{body.caveatTitle}</h2>
+      <h2 class="mb-1.5 text-sm font-medium text-cl-text">{body.caveatTitle}</h2>
       <div class="security-article prose min-w-0 text-xs text-cl-muted [overflow-wrap:anywhere]">
         {@html renderMarkdown(body.caveat)}
       </div>

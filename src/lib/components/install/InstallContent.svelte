@@ -95,7 +95,7 @@
     <div class="relative z-10 mx-auto px-4 lg:px-6 py-10" style="max-width: var(--discord-max-width);">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 class="text-xl sm:text-2xl font-semibold text-cl-text mb-1">
+          <h1 class="text-xl sm:text-2xl font-medium text-cl-text mb-1">
             {$t("install.title")}
             <span class="text-cl-muted">{$t("install.titleHighlight")}</span>
           </h1>
@@ -132,7 +132,7 @@
         <div class="flex items-start gap-3">
           <IconWarningCircle class="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
           <div class="min-w-0">
-            <h3 id="virus-total-warning-title" class="text-sm font-semibold text-cl-text">
+            <h3 id="virus-total-warning-title" class="text-sm font-medium text-cl-text">
               {$t("install.virusTotalWarning.bannerTitle")}
             </h3>
             <p class="mt-1 text-xs leading-relaxed text-cl-muted">
@@ -197,7 +197,7 @@
             <div class="flex items-start gap-3">
               <IconWarningCircle class="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
               <div class="min-w-0">
-                <h3 id="windows-warning-title" class="text-sm font-semibold text-cl-text">
+                <h3 id="windows-warning-title" class="text-sm font-medium text-cl-text">
                   {$t("install.windowsWarning.bannerTitle")}
                 </h3>
                 <p class="mt-1 text-xs leading-relaxed text-cl-muted">

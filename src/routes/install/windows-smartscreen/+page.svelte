@@ -26,7 +26,7 @@
           <p class="mb-2 text-xs font-medium uppercase tracking-wider text-amber-400">
             Windows · SmartScreen
           </p>
-          <h1 class="text-2xl font-semibold tracking-tight text-cl-text sm:text-3xl">
+          <h1 class="text-2xl font-medium tracking-tight text-cl-text sm:text-3xl">
             {$t("install.windowsWarning.pageTitle")}
           </h1>
           <p class="mt-3 text-sm leading-relaxed text-cl-muted">
@@ -36,28 +36,28 @@
 
         <div class="space-y-7 text-sm leading-relaxed text-cl-muted">
           <section>
-            <h2 class="mb-2 text-base font-semibold text-cl-text">
+            <h2 class="mb-2 text-base font-medium text-cl-text">
               {$t("install.windowsWarning.publisherTitle")}
             </h2>
             <p>{$t("install.windowsWarning.publisherText")}</p>
           </section>
 
           <section>
-            <h2 class="mb-2 text-base font-semibold text-cl-text">
+            <h2 class="mb-2 text-base font-medium text-cl-text">
               {$t("install.windowsWarning.smartScreenTitle")}
             </h2>
             <p>{$t("install.windowsWarning.smartScreenText")}</p>
           </section>
 
           <section class="rounded border border-cl-border bg-cl-surface p-4">
-            <h2 class="mb-2 text-base font-semibold text-cl-text">
+            <h2 class="mb-2 text-base font-medium text-cl-text">
               {$t("install.windowsWarning.certificateTitle")}
             </h2>
             <p>{$t("install.windowsWarning.certificateText")}</p>
           </section>
 
           <section>
-            <h2 class="mb-2 text-base font-semibold text-cl-text">
+            <h2 class="mb-2 text-base font-medium text-cl-text">
               {$t("install.windowsWarning.whatToDoTitle")}
             </h2>
             <ol class="list-decimal space-y-2 pl-5 marker:text-cl-text">
@@ -68,7 +68,7 @@
           </section>
 
           <section>
-            <h2 class="mb-2 text-base font-semibold text-cl-text">
+            <h2 class="mb-2 text-base font-medium text-cl-text">
               {$t("install.windowsWarning.openSourceTitle")}
             </h2>
             <p>{$t("install.windowsWarning.openSourceText")}</p>

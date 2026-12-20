@@ -393,7 +393,7 @@
     <!-- Header -->
     <div class="mb-5">
       <div class="flex items-center gap-3 mb-1">
-        <h1 class="text-lg sm:text-xl font-semibold text-cl-text">
+        <h1 class="text-lg sm:text-xl font-medium text-cl-text">
           {$t('themes.title')}
         </h1>
         <span class="text-[11px] text-cl-muted">({totalItems})</span>
@@ -416,7 +416,7 @@
           <IconPalette class="w-5 h-5" />
         </div>
         <div class="flex-1 min-w-0">
-          <h3 class="text-sm font-semibold text-cl-text">{$t('themes.createYourOwn')}</h3>
+          <h3 class="text-sm font-medium text-cl-text">{$t('themes.createYourOwn')}</h3>
           <p class="text-xs text-cl-muted mt-0.5 leading-relaxed">{$t('themes.createYourOwnHint')}</p>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">

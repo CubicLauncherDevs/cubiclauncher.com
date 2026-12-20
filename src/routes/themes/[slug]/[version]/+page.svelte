@@ -150,14 +150,14 @@
 
           {#if changelogHtml}
             <div class="border border-cl-border rounded bg-cl-surface p-4">
-              <h2 class="text-sm font-semibold mb-2">{$t('themeDetail.changelog')} — {ver.version}</h2>
+              <h2 class="text-sm font-medium mb-2">{$t('themeDetail.changelog')} — {ver.version}</h2>
               <div class="prose prose-neutral max-w-none text-xs text-cl-muted">
                 {@html changelogHtml}
               </div>
             </div>
           {:else}
             <div class="border border-cl-border rounded bg-cl-surface p-4">
-              <h2 class="text-sm font-semibold mb-2">{$t('themeDetail.changelog')} — {ver.version}</h2>
+              <h2 class="text-sm font-medium mb-2">{$t('themeDetail.changelog')} — {ver.version}</h2>
               <p class="text-xs text-cl-dim italic">{$t('themeDetail.noChangelog')}</p>
             </div>
           {/if}
@@ -166,7 +166,7 @@
         <div class="lg:col-span-4">
           <div class="border border-cl-border rounded bg-cl-surface p-4 sticky top-[calc(var(--navbar-height)+16px)]">
             <div class="flex items-start gap-2 mb-1">
-              <h1 class="text-base font-semibold text-cl-text">{theme.name}</h1>
+              <h1 class="text-base font-medium text-cl-text">{theme.name}</h1>
               {#if getThemeVerification(theme) !== "none"}
                 <VerifiedBadge size="md" level={getThemeVerification(theme)} />
               {/if}
