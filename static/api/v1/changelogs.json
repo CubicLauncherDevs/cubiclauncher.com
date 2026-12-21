@@ -2,9 +2,19 @@
   "schemaVersion": 1,
   "repository": "CubicLauncherDevs/CubicLauncher",
   "source": "https://github.com/CubicLauncherDevs/CubicLauncher/releases",
-  "generatedAt": "2026-12-20T02:21:41.522Z",
+  "generatedAt": "2026-12-21T09:15:21.927Z",
   "notesFormat": "markdown",
   "releases": [
+    {
+      "id": 490662884,
+      "tag": "v40.0.0-beta.4",
+      "name": "CubicLauncher v40.0.0-beta.4 (dev)",
+      "body": "Build automático desde develop.",
+      "publishedAt": "2026-12-21T03:35:30Z",
+      "updatedAt": "2026-12-21T03:45:21Z",
+      "prerelease": true,
+      "htmlUrl": "https://github.com/CubicLauncherDevs/CubicLauncher/releases/tag/v40.0.0-beta.4"
+    },
     {
       "id": 489592905,
       "tag": "v40.0.0-beta.2",
