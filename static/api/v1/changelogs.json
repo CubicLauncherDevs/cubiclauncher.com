@@ -2,9 +2,19 @@
   "schemaVersion": 1,
   "repository": "CubicLauncherDevs/CubicLauncher",
   "source": "https://github.com/CubicLauncherDevs/CubicLauncher/releases",
-  "generatedAt": "2026-12-21T09:15:21.927Z",
+  "generatedAt": "2026-12-29T13:43:01.825Z",
   "notesFormat": "markdown",
   "releases": [
+    {
+      "id": 501945788,
+      "tag": "v40.0.0-beta.5",
+      "name": "CubicLauncher 40 Beta 5(dev)",
+      "body": "# CubicLauncher 40 Beta 5\r\n\r\n- **Registros y crashes**: ventana de logs por instancia con búsqueda, filtros, copiar/limpiar y subida a mclo.gs; si el juego crashea se abre sola con un análisis de la causa probable.\r\n- **Capas para CubicAuth** y catálogo de capas premium agrupado y más fácil de explorar.\r\n- **Re-login automático**: si tu token de Ely.by/CubicAuth venció, al jugar se abre la ventana para iniciar sesión de nuevo, sin perder tiempo con errores.\r\n- **Exportar a .mrpack**: desde el menú de la instancia, elegí archivos y metadatos y guardá un modpack de Modrinth listo para compartir.\r\n- **Accesos directos**: creá accesos en el Escritorio/aplicaciones para abrir una instancia sin pasar por el launcher, y borralos desde el mismo lugar.\r\n- **Campos de texto tipo celular**: tap para ubicar el cursor, doble toque para seleccionar palabra, toque largo para arrastrar la selección; el campo JVM ahora se agranda arrastrando su esquina.\r\n- **Ajustes**: tarjeta de actualizaciones con canal estable/pre-release y estado del chequeo; selector de idioma con % traducido.\r\n- Correcciones: temas con fondos grandes, authlib-injector en Yggdrasil y build de Nix.\r\n",
+      "publishedAt": "2026-12-29T06:20:00Z",
+      "updatedAt": "2026-12-29T06:29:33Z",
+      "prerelease": true,
+      "htmlUrl": "https://github.com/CubicLauncherDevs/CubicLauncher/releases/tag/v40.0.0-beta.5"
+    },
     {
       "id": 490662884,
       "tag": "v40.0.0-beta.4",
