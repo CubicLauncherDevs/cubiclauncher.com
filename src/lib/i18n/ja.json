@@ -570,5 +570,10 @@
     "groupIcons": "アイコン",
     "groupTransitions": "トランジション",
     "groupOther": "その他"
+  },
+  "newYearNotice": {
+    "title": "2027年、おめでとうございます",
+    "message": "2026年も応援ありがとうございました。2027年もよろしくお願いします。",
+    "dismiss": "閉じる"
   }
 }

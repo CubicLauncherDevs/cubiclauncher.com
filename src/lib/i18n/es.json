@@ -570,5 +570,10 @@
     "groupIcons": "Iconos",
     "groupTransitions": "Transiciones",
     "groupOther": "Otras"
+  },
+  "newYearNotice": {
+    "title": "Feliz 2027",
+    "message": "Gracias por el apoyo durante todo 2026. Que tengas un gran año.",
+    "dismiss": "Cerrar"
   }
 }

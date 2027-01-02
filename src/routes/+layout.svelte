@@ -2,6 +2,7 @@
   import '../styles/app.css';
   import Navbar from "$lib/components/global/Navbar.svelte";
   import Footer from "$lib/components/global/Footer.svelte";
+  import NewYearNotice from "$lib/components/global/NewYearNotice.svelte";
   import { browser } from '$app/environment';
   import { currentLocale } from "$lib/i18n";
   import { onNavigate } from '$app/navigation';
@@ -35,4 +36,5 @@
     {@render children()}
   </main>
   <Footer />
+  <NewYearNotice />
 </div>
