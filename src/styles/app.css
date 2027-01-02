@@ -66,11 +66,25 @@ html {
   --cl-code-text: #292524;
 
   /* Layout scale */
-  --navbar-height: 56px;
+  --navbar-bar-height: 56px;
+  --donation-bar-height: 36px;
+  --navbar-height: calc(var(--navbar-bar-height) + var(--donation-bar-height));
   --discord-max-width: 1100px;
   --radius-sm: 3px;
   --radius: 4px;
   --radius-lg: 8px;
+}
+
+/* Donation bar: taller on small screens where the message wraps, 0 when hidden (e.g. /donate). */
+@media (max-width: 639px) {
+  :root {
+    --donation-bar-height: 56px;
+  }
+}
+
+.no-donation-banner {
+  --donation-bar-height: 0px;
+  --navbar-height: var(--navbar-bar-height);
 }
 
 .light {

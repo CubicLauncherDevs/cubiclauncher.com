@@ -573,6 +573,10 @@
     "groupTransitions": "トランジション",
     "groupOther": "その他"
   },
+  "donationBanner": {
+    "message": "CubicLauncher を維持し続けるために、寄付が必要です。",
+    "cta": "寄付"
+  },
   "newYearNotice": {
     "title": "2027年、おめでとうございます",
     "message": "2026年も応援ありがとうございました。2027年もよろしくお願いします。",

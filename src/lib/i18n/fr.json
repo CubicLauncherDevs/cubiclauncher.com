@@ -573,6 +573,10 @@
     "groupTransitions": "Transitions",
     "groupOther": "Autres"
   },
+  "donationBanner": {
+    "message": "Nous avons besoin de dons pour continuer à maintenir CubicLauncher.",
+    "cta": "Donner"
+  },
   "newYearNotice": {
     "title": "Bonne année 2027",
     "message": "Merci pour votre soutien tout au long de 2026. Très bonne année à vous.",

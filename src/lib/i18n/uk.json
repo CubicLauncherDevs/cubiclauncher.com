@@ -573,6 +573,10 @@
     "groupTransitions": "Переходи",
     "groupOther": "Інше"
   },
+  "donationBanner": {
+    "message": "Нам потрібні пожертви, щоб і надалі підтримувати CubicLauncher.",
+    "cta": "Підтримати"
+  },
   "newYearNotice": {
     "title": "З Новим 2027 роком",
     "message": "Дякуємо за підтримку протягом усього 2026 року. Гарного 2027-го!",

@@ -67,7 +67,7 @@
 />
 
 <header
-    class="fixed top-0 left-0 right-0 z-50 h-[var(--navbar-height)] border-b transition-all duration-200 {scrolled
+    class="relative z-50 h-[var(--navbar-bar-height)] w-full border-b transition-all duration-200 {scrolled
         ? 'h-[52px] bg-cl-base/90 border-cl-border shadow-sm backdrop-blur-[2px]'
         : 'bg-cl-base border-transparent'}"
 >
