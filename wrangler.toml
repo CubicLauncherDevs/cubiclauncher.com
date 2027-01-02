@@ -1,7 +1,10 @@
 name = "cubiclauncher"
+main = "src/worker.ts"
 compatibility_date = "2026-11-03"
 
 [assets]
 directory = "./build"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
+binding = "ASSETS"
+run_worker_first = ["/api/kofi-goal"]
