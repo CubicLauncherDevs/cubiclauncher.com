@@ -375,6 +375,8 @@
     "title": "Customize your launcher",
     "description": "Discover community-made themes and give your launcher a fresh look.",
     "performanceNotice": "Some themes may increase the launcher's resource usage. This depends on how each theme is built and is the creator's responsibility.",
+    "repositoryClosedTitle": "Theme repository temporarily closed",
+    "repositoryClosedNotice": "We are migrating the theme repository. New themes cannot be published until further notice; already published themes remain available to download.",
     "searchPlaceholder": "Search by name or author...",
     "clearSearch": "Clear search",
     "author": "Author",

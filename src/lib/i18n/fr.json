@@ -375,6 +375,8 @@
     "title": "Personnalisez votre lanceur",
     "description": "Découvrez des thèmes créés par la communauté et donnez un nouveau look à votre lanceur.",
     "performanceNotice": "Certains thèmes peuvent augmenter la consommation de ressources du launcher. Cela dépend de la façon dont chaque thème est conçu et relève de la responsabilité de son créateur.",
+    "repositoryClosedTitle": "Dépôt de thèmes temporairement fermé",
+    "repositoryClosedNotice": "Nous migrons le dépôt de thèmes. Aucun nouveau thème ne peut être publié jusqu'à nouvel avis ; les thèmes déjà publiés restent disponibles au téléchargement.",
     "searchPlaceholder": "Rechercher par nom ou auteur...",
     "clearSearch": "Effacer la recherche",
     "author": "Auteur",

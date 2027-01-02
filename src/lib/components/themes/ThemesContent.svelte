@@ -41,9 +41,6 @@
   import IconSquaresFour from "~icons/ph/squares-four";
   import IconList from "~icons/ph/list";
   import IconWarning from "~icons/ph/warning";
-  import IconPalette from "~icons/ph/palette";
-  import IconGithubLogo from "~icons/ph/github-logo";
-  import IconBookOpen from "~icons/ph/book-open";
 
   let {
     initialThemes,
@@ -401,44 +398,16 @@
       <p class="text-xs text-cl-muted max-w-lg">
         {$t('themes.description')}
       </p>
-      <div class="flex items-start gap-2 p-3 rounded bg-cl-warning/10 border border-cl-warning/20 text-cl-warning text-xs mt-3">
-        <IconWarning class="w-3.5 h-3.5 shrink-0 mt-0.5" />
-        <p class="min-w-0">
-          {$t('themes.performanceNotice')}
+      <div class="mt-4 border-t border-cl-border pt-3" role="status">
+        <p class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-cl-warning">
+          <IconWarning class="size-3.5 shrink-0" aria-hidden="true" />
+          {$t('themes.repositoryClosedTitle')}
+        </p>
+        <p class="mt-1.5 max-w-2xl text-xs leading-relaxed text-cl-muted">
+          {$t('themes.repositoryClosedNotice')}
         </p>
       </div>
     </div>
-
-    <!-- Contribute -->
-    {#if activeTab === "themes" && (!loading || hasCached)}
-      <div class="mb-4 bg-cl-surface border border-cl-border rounded-lg p-4 flex flex-col sm:flex-row sm:items-center gap-4">
-        <div class="flex items-center justify-center w-10 h-10 shrink-0 rounded-lg bg-cl-elevated border border-cl-border text-cl-text">
-          <IconPalette class="w-5 h-5" />
-        </div>
-        <div class="flex-1 min-w-0">
-          <h3 class="text-sm font-medium text-cl-text">{$t('themes.createYourOwn')}</h3>
-          <p class="text-xs text-cl-muted mt-0.5 leading-relaxed">{$t('themes.createYourOwnHint')}</p>
-        </div>
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-          <a
-            href="https://dev.cubiclauncher.org/docs/es-ES/Uso/crear-tema"
-            class="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded bg-cl-accent text-cl-accent-inverse text-xs font-medium hover:opacity-90 transition-opacity"
-          >
-            <IconBookOpen class="w-4 h-4" />
-            {$t('themes.followGuide')}
-          </a>
-          <a
-            href="https://github.com/CubicLauncherDevs/Themes"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded border border-cl-border bg-cl-base text-cl-text text-xs font-medium hover:bg-cl-elevated hover:border-cl-border-hover transition-colors"
-          >
-            <IconGithubLogo class="w-4 h-4" />
-            {$t('themes.shareOnGithub')}
-          </a>
-        </div>
-      </div>
-    {/if}
 
     <!-- Toolbar -->
     <div class="flex flex-col gap-3 mb-4">

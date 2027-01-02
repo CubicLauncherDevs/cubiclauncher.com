@@ -375,6 +375,8 @@
     "title": "Personalizá tu launcher",
     "description": "Descubrí temas hechos por la comunidad y dale un nuevo look a tu launcher.",
     "performanceNotice": "Algunos temas pueden aumentar el consumo de recursos del launcher. Esto depende de cómo esté hecho cada tema y es responsabilidad de su creador.",
+    "repositoryClosedTitle": "Repositorio de temas cerrado temporalmente",
+    "repositoryClosedNotice": "Estamos migrando el repositorio de temas. Hasta nuevo aviso no se pueden publicar temas nuevos; los ya publicados siguen disponibles para descargar.",
     "searchPlaceholder": "Buscar por nombre o autor...",
     "clearSearch": "Limpiar búsqueda",
     "author": "Autor",

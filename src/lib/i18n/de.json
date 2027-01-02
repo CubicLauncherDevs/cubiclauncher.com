@@ -375,6 +375,8 @@
     "title": "Passe deinen Launcher an",
     "description": "Entdecke von der Community erstellte Themes und gib deinem Launcher ein neues Aussehen.",
     "performanceNotice": "Einige Themes können den Ressourcenverbrauch des Launchers erhöhen. Dies hängt davon ab, wie jedes Theme erstellt wurde, und liegt in der Verantwortung seines Erstellers.",
+    "repositoryClosedTitle": "Theme-Repository vorübergehend geschlossen",
+    "repositoryClosedNotice": "Wir migrieren das Theme-Repository. Bis auf Weiteres können keine neuen Themes veröffentlicht werden; bereits veröffentlichte Themes bleiben zum Herunterladen verfügbar.",
     "searchPlaceholder": "Suche nach Name oder Autor...",
     "clearSearch": "Suche löschen",
     "author": "Autor",
