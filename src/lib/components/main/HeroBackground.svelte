@@ -1,10 +1,7 @@
 <script lang="ts">
   import { base } from "$app/paths";
-  import PixelSnow from "./PixelSnow.svelte";
 
-  let { holiday = false }: { holiday?: boolean } = $props();
-
-  const src = `${base}/hero/bg-navidad.webp`;
+  const src = `${base}/hero/bg.webp`;
 </script>
 
 <div class="absolute inset-0 overflow-hidden transform-gpu">
@@ -18,9 +15,6 @@
   />
   <div class="hero-scrim absolute inset-0"></div>
   <div class="hero-fade absolute inset-0"></div>
-  {#if holiday}
-    <PixelSnow />
-  {/if}
 </div>
 
 <style>
